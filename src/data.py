@@ -25,7 +25,7 @@ def splits():
     for rows in (train, val):
         if {r["label"] for r in rows} != set(LABELS):
             raise ValueError("Отсутствует класс в train или val")
-        if any(r["source"] != "synthetic" or r["synthetic"] != "1" or not r["group"] for r in rows):
+        if any(r["source"] not in {"datascience2201/kaspi_reviews1", "nyuuzyou/wb-feedbacks"} or r["synthetic"] != "0" or not r["group"] for r in rows):
             raise ValueError("Нужен проверенный источник и группа для каждого примера")
     if {r["group"] for r in train} & {r["group"] for r in val}:
         raise ValueError("Одна группа попала в разные части")

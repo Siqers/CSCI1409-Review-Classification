@@ -1,0 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+huggingface_hub==0.36.2
+matplotlib==3.10.8
+numpy==2.3.5
+safetensors==0.8.0
+tokenizers==0.21.4
+torch==2.6.0+cpu
+transformers==4.49.0

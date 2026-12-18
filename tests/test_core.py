@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 from src import data
 from src.schema import check_rows, read_csv, write_csv, normalize, RAW
-from src.synthetic import generate, TRAIN, VALID
+from collections import Counter
 from src.metrics import scores, by_language, CLASSES, RUNS
 from src.evaluate import checked_predictions, aggregate
 
@@ -12,8 +12,10 @@ from src.evaluate import checked_predictions, aggregate
 class Core(unittest.TestCase):
     def test_splits(self):
         train, val = data.splits()
-        self.assertEqual(generate(TRAIN, "train"), train)
-        self.assertEqual(generate(VALID, "val"), val)
+        for rows,n in [(train,32),(val,8)]:
+            self.assertEqual(Counter(r["label"] for r in rows), {k:n for k in data.LABELS})
+            self.assertTrue(all(r["synthetic"]=="0" for r in rows))
+            self.assertEqual({r["language"] for r in rows},{"ru","kk","mixed"})
         if RAW.exists():
             data.audit(read_csv(RAW), False)
 

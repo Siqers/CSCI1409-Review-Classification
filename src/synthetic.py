@@ -125,5 +125,5 @@ if __name__ == "__main__":
     train, val = generate(TRAIN, "train"), generate(VALID, "val")
     check_rows(train + val, labeled=True)
     for name, rows in [("train", train), ("val", val)]:
-        write_csv(ROOT / "data" / f"{name}.csv", rows)
+        write_csv(ROOT / ".local" / "synthetic" / f"{name}.csv", rows)
         print(name, len(rows))

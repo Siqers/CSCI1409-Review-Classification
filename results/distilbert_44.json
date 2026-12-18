@@ -1,0 +1,44 @@
+{
+  "name": "distilbert_44",
+  "model": "distilbert",
+  "seed": 44,
+  "classes": [
+    "wrong_item",
+    "quality_issue",
+    "delivery_service",
+    "product_feedback"
+  ],
+  "test": {
+    "url": "https://raw.githubusercontent.com/Siqers/CSCI1409-Review-Classification/060696a338df279567c5973c4bcb6d7859ac0a75/data/test.csv",
+    "verification": "GitHub connector byte comparison with commit 060696a and main",
+    "sha256": "88285c2331eeddb11af062557b4efbb891f138b76cd33158887129bb708f0bc9",
+    "splits": {
+      "train": "644c8a57e12b93aa8e21cd2c7fe55ec3478cc2d06d0dbd0a19456a3e39f689df",
+      "val": "a61e87a9264bed7cfdb5f16eefd0b99d3c4cc7c7eb6f1e7eac2e41cf1406705c"
+    }
+  },
+  "epochs": 2,
+  "learning_rate": 3e-05,
+  "batch": 16,
+  "command": "python -m src.train distilbert --seed 44",
+  "device": "x86_64 CPU",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cuda": null,
+  "max_len": 128,
+  "revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e",
+  "versions": {
+    "numpy": "2.3.5",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.49.0",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "data": {
+    "train": "644c8a57e12b93aa8e21cd2c7fe55ec3478cc2d06d0dbd0a19456a3e39f689df",
+    "val": "a61e87a9264bed7cfdb5f16eefd0b99d3c4cc7c7eb6f1e7eac2e41cf1406705c"
+  },
+  "best_epoch": 2,
+  "val_macro_f1": 0.3137973137973138
+}

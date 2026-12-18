@@ -1,46 +1,33 @@
 id,text,language,label,source,synthetic,group
-val-wrong_item-0-ru-0,"Оттенок отличается от заказанного, вместо зелёного чёрный.",ru,wrong_item,synthetic,1,val-wrong_item-0
-val-wrong_item-0-kk-0,Жасылдың орнына қарасын әкелді.,kk,wrong_item,synthetic,1,val-wrong_item-0
-val-wrong_item-0-mixed-0,"Жасылға тапсырыс бердім, привезли чёрный.",mixed,wrong_item,synthetic,1,val-wrong_item-0
-val-wrong_item-1-ru-0,"В заказе три предмета, не доложили один.",ru,wrong_item,synthetic,1,val-wrong_item-1
-val-wrong_item-1-kk-0,Үш заттың біреуін салмапты.,kk,wrong_item,synthetic,1,val-wrong_item-1
-val-wrong_item-1-mixed-0,"Үшеуін алдым, одного не хватает.",mixed,wrong_item,synthetic,1,val-wrong_item-1
-val-wrong_item-2-ru-0,"Это вообще не то, что выбирал в каталоге.",ru,wrong_item,synthetic,1,val-wrong_item-2
-val-wrong_item-2-kk-0,Каталогта таңдаған затым басқа еді.,kk,wrong_item,synthetic,1,val-wrong_item-2
-val-wrong_item-2-mixed-0,"Таңдағаным басқа, прислали не то.",mixed,wrong_item,synthetic,1,val-wrong_item-2
-val-quality_issue-0-ru-0,"Разочарован, через два дня всё сломалось.",ru,quality_issue,synthetic,1,val-quality_issue-0
-val-quality_issue-0-kk-0,"Көңілім қалды, екі күнде сынып қалды.",kk,quality_issue,synthetic,1,val-quality_issue-0
-val-quality_issue-0-mixed-0,"Екі күнде бұзылды, очень разочарован.",mixed,quality_issue,synthetic,1,val-quality_issue-0
-val-quality_issue-1-ru-0,"Сборка ужасная, крышка не держится.",ru,quality_issue,synthetic,1,val-quality_issue-1
-val-quality_issue-1-kk-0,"Сапасы өте төмен, қақпағы тұрмайды.",kk,quality_issue,synthetic,1,val-quality_issue-1
-val-quality_issue-1-mixed-0,"Сапасы нашар екен, крышка отпадает.",mixed,quality_issue,synthetic,1,val-quality_issue-1
-val-quality_issue-2-ru-0,"Поначалу всё было нормально, теперь перегревается.",ru,quality_issue,synthetic,1,val-quality_issue-2
-val-quality_issue-2-kk-0,"Басында дұрыс еді, қазір қатты қызады.",kk,quality_issue,synthetic,1,val-quality_issue-2
-val-quality_issue-2-mixed-0,"Алғашында дұрыс еді, теперь перегрев.",mixed,quality_issue,synthetic,1,val-quality_issue-2
-val-delivery_service-0-ru-0,"Везли целую вечность, срок нарушен.",ru,delivery_service,synthetic,1,val-delivery_service-0
-val-delivery_service-0-kk-0,"Ұзақ күттім, уақытынан кеш әкелді.",kk,delivery_service,synthetic,1,val-delivery_service-0
-val-delivery_service-0-mixed-0,"Көп күттім, нарушили срок доставки.",mixed,delivery_service,synthetic,1,val-delivery_service-0
-val-delivery_service-1-ru-0,"Вещь понравилась, но курьер хамил.",ru,delivery_service,synthetic,1,val-delivery_service-1
-val-delivery_service-1-kk-0,"Зат ұнады, жеткізуші дөрекі болды.",kk,delivery_service,synthetic,1,val-delivery_service-1
-val-delivery_service-1-mixed-0,"Тауар ұнады, но курьер грубый.",mixed,delivery_service,synthetic,1,val-delivery_service-1
-val-delivery_service-2-ru-0,При выдаче потеряли посылку.,ru,delivery_service,synthetic,1,val-delivery_service-2
-val-delivery_service-2-kk-0,Беру орнында тапсырысымды жоғалтып алды.,kk,delivery_service,synthetic,1,val-delivery_service-2
-val-delivery_service-2-mixed-0,"Тапсырысым жоқ, потеряли при выдаче.",mixed,delivery_service,synthetic,1,val-delivery_service-2
-val-product_feedback-0-ru-0,"Пользуюсь с удовольствием, всем советую.",ru,product_feedback,synthetic,1,val-product_feedback-0
-val-product_feedback-0-kk-0,"Риза болып жүрмін, бәріне кеңес беремін.",kk,product_feedback,synthetic,1,val-product_feedback-0
-val-product_feedback-0-mixed-0,"Өзіме ұнайды, всем советую.",mixed,product_feedback,synthetic,1,val-product_feedback-0
-val-product_feedback-1-ru-0,"Понятное меню, сразу нашёл нужные настройки.",ru,product_feedback,synthetic,1,val-product_feedback-1
-val-product_feedback-1-kk-0,"Мәзірі түсінікті, керекті баптауларды бірден таптым.",kk,product_feedback,synthetic,1,val-product_feedback-1
-val-product_feedback-1-mixed-0,"Мәзірі түсінікті, настройки нашёл сразу.",mixed,product_feedback,synthetic,1,val-product_feedback-1
-val-product_feedback-2-ru-0,"Просто восторг, качество на высоте.",ru,product_feedback,synthetic,1,val-product_feedback-2
-val-product_feedback-2-kk-0,"Керемет жасалған, сапасына қуандым.",kk,product_feedback,synthetic,1,val-product_feedback-2
-val-product_feedback-2-mixed-0,"Керемет екен, качество на высоте.",mixed,product_feedback,synthetic,1,val-product_feedback-2
-val-product_feedback-3-ru-0,Опробую в выходные.,ru,product_feedback,synthetic,1,val-product_feedback-3
-val-product_feedback-3-kk-0,Демалыста сынап көремін.,kk,product_feedback,synthetic,1,val-product_feedback-3
-val-product_feedback-3-mixed-0,"Демалыста көремін, пока лежит.",mixed,product_feedback,synthetic,1,val-product_feedback-3
-val-product_feedback-4-ru-0,Подскажите вес с коробкой.,ru,product_feedback,synthetic,1,val-product_feedback-4
-val-product_feedback-4-kk-0,Қорабымен бірге салмағы қанша.,kk,product_feedback,synthetic,1,val-product_feedback-4
-val-product_feedback-4-mixed-0,"Салмағы қанша, вместе с коробкой.",mixed,product_feedback,synthetic,1,val-product_feedback-4
-val-product_feedback-5-ru-0,Заказывали для работы в офисе.,ru,product_feedback,synthetic,1,val-product_feedback-5
-val-product_feedback-5-kk-0,Кеңседе қолдануға алдық.,kk,product_feedback,synthetic,1,val-product_feedback-5
-val-product_feedback-5-mixed-0,"Кеңсеге алдық, для работы.",mixed,product_feedback,synthetic,1,val-product_feedback-5
+w33c0dce025b28e,"Неплохие,идут в размер",ru,product_feedback,nyuuzyou/wb-feedbacks,0,33c0dce025b28e
+wcc4853a20218af,Классные. Но пришёл не тот размер. На коробке 40 а на босоножках 39,ru,wrong_item,nyuuzyou/wb-feedbacks,0,cc4853a20218af
+w5ff88363241150,"Заказала, но пришли вообще другие джинсы! Но тоже прикольные, взяла..",ru,wrong_item,nyuuzyou/wb-feedbacks,0,5ff88363241150
+k01f25c25ccba48,Простой сөзим жооқ. ужасный. Ашылған болып келді.,mixed,quality_issue,datascience2201/kaspi_reviews1,0,01f25c25ccba48
+w8d435c4c127a38,"Ужасное жжение при нанесении теней, ложатся не очень",ru,quality_issue,nyuuzyou/wb-feedbacks,0,8d435c4c127a38
+kd14813e7d842a4,Оригинал емес өтірік.,kk,quality_issue,datascience2201/kaspi_reviews1,0,d14813e7d842a4
+w10188f79f01d12,"Симпатичные, неплохое качество.",ru,product_feedback,nyuuzyou/wb-feedbacks,0,10188f79f01d12
+w6af8c435b2532d,Очень долгая доставка!,ru,delivery_service,nyuuzyou/wb-feedbacks,0,6af8c435b2532d
+kcdc533ec9cbfe5,"Енді қолданып көремін. Пробник салып жіберіпті, рахмет!.",kk,product_feedback,datascience2201/kaspi_reviews1,0,cdc533ec9cbfe5
+ka376c64298431c,"Сапасы жақсы, сыйлық ретінде конфет салып жіберіпті, рахмет.",kk,product_feedback,datascience2201/kaspi_reviews1,0,a376c64298431c
+k6316d30495be2c,"Тех келді, рахмет Каспиге.",kk,delivery_service,datascience2201/kaspi_reviews1,0,6316d30495be2c
+k80ad8a6c8d3384,"Отзывтарға қарап заказ бергем, подделкасын салып жвергенотзывтағылар оригинал болган.",kk,quality_issue,datascience2201/kaspi_reviews1,0,80ad8a6c8d3384
+wc4f8fdc55cb2d4,"Три звезды за порванную упаковку, печатать на бумаге ещё не пробывала",ru,delivery_service,nyuuzyou/wb-feedbacks,0,c4f8fdc55cb2d4
+w346d7250b20c08,"Качество кожи ужасное, очень маленький)) Не поняла восторгов))",ru,quality_issue,nyuuzyou/wb-feedbacks,0,346d7250b20c08
+w98c9e7f7bc1b37,"Все супер, ребёнку понравился, не скользит по полу. Доставили быстро!)",ru,product_feedback,nyuuzyou/wb-feedbacks,0,98c9e7f7bc1b37
+w4b44d078eeb01b,Вместо 5 масок одна пришла (((,ru,wrong_item,nyuuzyou/wb-feedbacks,0,4b44d078eeb01b
+w8d47c9ba838913,Пришло в упаковке-пакете разорванном,ru,delivery_service,nyuuzyou/wb-feedbacks,0,8d47c9ba838913
+wbe9afabeb118de,Прислали трусы вместо футболки.,ru,wrong_item,nyuuzyou/wb-feedbacks,0,be9afabeb118de
+kf47e45697a91f7,"Товар прям ұнады. И конфет салып жіберіпті, спасибо очень приятно.",mixed,product_feedback,datascience2201/kaspi_reviews1,0,f47e45697a91f7
+w5cfbd7ee356558,"и у нас не та модель! уже который раз, а магазину....",ru,wrong_item,nyuuzyou/wb-feedbacks,0,5cfbd7ee356558
+wc030805e1b87ce,"Все пришло целое,хорошо упаковано.",ru,delivery_service,nyuuzyou/wb-feedbacks,0,c030805e1b87ce
+w5bd5f1952fcf8d,Пришла бутылка без упаковки.,ru,delivery_service,nyuuzyou/wb-feedbacks,0,5bd5f1952fcf8d
+w5bbc3e89b6ad22,Все то же самое... вместо 42 размера прислали 48...,ru,wrong_item,nyuuzyou/wb-feedbacks,0,5bbc3e89b6ad22
+we0aaf481ef4a5a,"Быстрая доставка. Но сколы на ручке, и сбоку. Местами облезла краска",ru,quality_issue,nyuuzyou/wb-feedbacks,0,e0aaf481ef4a5a
+waf34c1eeda12e3,"Чехол хороший ! Немного светлее чем на фото. Понравился, выкупила .",ru,product_feedback,nyuuzyou/wb-feedbacks,0,af34c1eeda12e3
+w95b9713aa76aa2,"Рамка хорошая, но 3й раз уже приходит с браком, очень жаль",ru,quality_issue,nyuuzyou/wb-feedbacks,0,95b9713aa76aa2
+w7428f012b510c6,"Если вернёте сумму за доставку , сделаю заказ повторно",ru,delivery_service,nyuuzyou/wb-feedbacks,0,7428f012b510c6
+k7a39de4993f20e,"Бағасы айхерб сайтынан төмен екен, жеткізуі 5 күнді есепке алғанда Каспи дүкеннен алған тиімді.",kk,product_feedback,datascience2201/kaspi_reviews1,0,7a39de4993f20e
+w5c92a034c0360c,Не то вложение! Прошу не учитывать в % выкупа.,ru,wrong_item,nyuuzyou/wb-feedbacks,0,5c92a034c0360c
+ka0a76837e6bb5b,"Ұлыма сыйлыққа алғанмын, ұнады, курьерге рақмет, уақытынан бұрын жақсы.",kk,delivery_service,datascience2201/kaspi_reviews1,0,a0a76837e6bb5b
+w32613eb994476f,Привезли для холодной воды вместо горячей.,ru,wrong_item,nyuuzyou/wb-feedbacks,0,32613eb994476f
+kce8662540b33b4,Сырты оригиналдікі секілді бырақ поделкасы екінші алмаспын.,kk,quality_issue,datascience2201/kaspi_reviews1,0,ce8662540b33b4
