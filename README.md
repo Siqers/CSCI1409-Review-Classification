@@ -1,30 +1,112 @@
-# CSCI1409 · Kazakh and Russian product reviews
+# CSCI1409 · Вариант C
 
-Option C compares an LSTM trained from scratch with a fine-tuned multilingual Transformer. The input is a single review. The primary metric will be macro-F1 on a held-out, manually labeled test set.
+Что точнее определяет основную тему отзыва о товаре на русском, казахском или смеси двух языков — LSTM с нуля или дообученный многоязычный DistilBERT? Основная мера — macro-F1 на отложенных реальных отзывах. Сравниваются два полных способа обработки текста. Одновременно меняются словарь, архитектура и предварительное обучение.
 
-## Data status
+## 1. Разметка на компьютере
 
-[Technodom candidates](data/raw/Technodom_100_unlabeled.csv) contains 100 distinct texts for annotation. The source column links to review pages for eight products. The file has no labels or author identifiers. It is not a frozen test set. A matching product page alone cannot establish authorship, independent collection or permission to redistribute content.
+Откройте `Разметка.html` в обычном окне браузера. Если нужно собрать файл заново, положите исходный `Technodom_100_unlabeled.csv` в корень и выполните `python3 -m src.annotate` из папки проекта. Достаточно Python 3.11. Интернет и установка библиотек не нужны.
 
-## Annotation rules
+Выберите язык, категорию и нажмите «Далее». Горячие клавиши Q, W, E выбирают язык, 1–5 выбирают категорию, Enter переходит к следующей незавершённой строке. По номеру сверху можно вернуться к любой записи. При перерыве сохраните резервную копию JSON. Автосохранение зависит от браузера и пути к странице. При смене браузера загрузите копию. В конце скачайте CSV в папку проекта. Сохраните оригинал без изменений для защиты.
 
-Use one language and one category per review. Read the whole review. Keep the written text and spelling. Apply the first matching category below to the current purchase. Ignore issues attributed only to a previous seller.
+### Правила до начала разметки
 
-| Priority | Category | Rule | Example |
-| --- | --- | --- | --- |
-| 1 | wrong_item | A different item, color, model or set of components arrived, even if the customer liked it. | «Заказал белый, пришёл синий.» |
-| 2 | quality_issue | A defect, poor performance, or dissatisfaction with the product itself. | «Бір аптадан кейін істемей қалды.» |
-| 3 | delivery_service | A complaint about delivery, packaging or service, or feedback only about service, including praise. | «Курьер приехал на день позже.» |
-| 4 | product_feedback | Other product feedback, neutral descriptions, value for money or general thanks. | «Жақсы, маған ұнады.» |
+Выберите один язык по смыслу. Учитывайте опечатки и казахский текст без специфических букв.
 
-Praise for both the product and timely delivery goes to product_feedback. A delivery delay with a good product goes to delivery_service. A wrong color with poor quality goes to wrong_item. If the text has no clear meaning, flag it for manual review before freezing the set.
+- `kk` — казахская речь. Отдельное заимствованное слово или название бренда язык не меняет.
+- `ru` — русская речь. Названия товаров и бренды учитывайте так же.
+- `mixed` — содержательные фразы на обоих языках. Например, «Қорабы бүтін, но экран не работает».
 
-Use kk for Kazakh, ru for Russian and mixed for meaningful phrases in both languages, e.g. «Маған ұнады. Звук отличный.» A brand or a borrowed product noun alone does not count as a second language. Keep informal spelling. The examples here illustrate the rules and are not additional data.
+Оценивайте текущий заказ. Игнорируйте историю другого продавца. Порядок строк таблицы задаёт приоритет при нескольких темах. Примеры вымышлены.
 
-## Before training
+| № | Категория | Что сюда относится | Пример |
+|---|---|---|---|
+| 1 | wrong_item | Ошибка в товаре, цвете, размере, количестве или комплекте, даже если покупатель доволен | «Просил XL, получил M» |
+| 2 | quality | Поломка, слабая работа, недостаток материала, недовольство самим товаром | «Екі күннен кейін істемей қалды» |
+| 3 | delivery | Жалоба на сроки, курьера, упаковку, обслуживание или возврат | «Тауар жақсы, но курьер опоздал» |
+| 4 | positive | Похвала товара, доставки или продавца, благодарность, рекомендация без жалоб | «Заказ привезли вовремя, спасибо» |
+| 5 | other | Вопрос, нейтральный факт, непонятная оценка или самостоятельная жалоба только на цену | «Какой у него вес?» |
 
-1. Keep the original reviews for the defense. Verify sources, personal collection and usage permissions. Remove personal details. Keep the author grouping private, with all reviews from any one author in the same split. Check for cross-posts and near duplicates.
-2. Annotate each review manually. Replace unsuitable candidates before freezing the test. At least 100 genuine reviews are needed, including Kazakh and Russian. Use separate sources for training and validation.
-3. Run `python3 tools/check_test.py /path/to/annotated.csv` to check the file locally. The check does not determine provenance or author identity.
-4. Once reviewed, put the file at `data/test.csv`, commit it and push it to the public repository **before training**. Verify the remote commit and use `git log --follow -- data/test.csv` to display the history. Never edit the test set after training starts.
-5. Tune on validation only. Evaluate the selected models on the fixed test set once at the end. Report language scores only when the group contains at least 20 distinct test reviews.
+При явном недостатке похвала его не отменяет. Если сказано только «дорого», выбирайте other. Если объяснено, что товар не стоит своих денег из-за дефекта, выбирайте quality. Избегайте догадок. Спорную строку можно пропустить и позже решить по тем же правилам. Не подгоняйте частоты категорий.
+
+## 2. Проверка и публикация до обучения
+
+В исходном CSV ровно 100 строк с восьми страниц Technodom. Даты отзывов с 05.09.2022 по 14.12.2026. Ссылки находятся в поле source и в [списке источников](docs/sources.md). CSV предоставлен автором проекта. Способ сбора, принадлежность исходных текстов, право публикации и отсутствие персональных данных необходимо подтвердить до публикации. В нескольких текстах упомянут Kaspi. Проверьте, соответствуют ли они страницам в source. В файле нет идентификаторов авторов. Все реальные отзывы находятся в одной части. Между обучением и тестом нет общих реальных авторов, потому что обучение и validation синтетические. Внутри теста установить авторство из CSV нельзя.
+
+Из корня проекта выполните следующие команды.
+
+```bash
+python3 -m src.data audit
+python3 -m src.data prepare Technodom_100_labeled.csv
+```
+
+Вторая команда проверит исходные поля, язык, категорию, совпадения текстов и создаст `data/test.csv` без перезаписи. Фильтр ищет очевидные телефоны, электронную почту и номера. Имена и адреса надо проверить вручную. Сверьте все источники. При наличии личных данных остановитесь до публикации и обезличьте исходный материал с сохранением приватного оригинала.
+
+Публикуйте проверенный `data/test.csv` в [репозитории проекта](https://github.com/Siqers/CSCI1409-Review-Classification) **отдельным коммитом до первого обучения**. В рабочем клоне ветки `main` коммит должен содержать только этот файл. Храните сырой CSV и HTML с отзывами локально. В исходном CSV проверьте имена, адреса, телефоны и номера заказов, подтвердите самостоятельный сбор из указанных источников и возможность публикации. Если сбор выполнялся скриптом, зафиксируйте соблюдение robots.txt и условий сайта.
+
+```bash
+git add -- data/test.csv
+git diff --cached --name-only
+git commit -m "Freeze manually labeled Technodom test before training" -- data/test.csv
+git push origin main
+git log -1 --format=%H -- data/test.csv
+```
+
+Сохраните полный SHA коммита с тестом. При повторном запуске нужен тот же SHA. После публикации тест нельзя менять. Публичная копия загружается без авторизации и сравнивается побайтно. Если GitHub недоступен, сверка не пройдёт.
+
+## 3. Обучение и проверка
+
+Откройте [ноутбук в Google Colab](https://colab.research.google.com/github/Siqers/CSCI1409-Review-Classification/blob/main/colab.ipynb). Выберите GPU T4 и [версию среды 2026.07 с Python 3.12](https://research.google.com/colaboratory/runtime-version-faq.html). Ноутбук проверит наличие GPU, обновит рабочую копию с GitHub и найдёт коммит теста. Папка на Google Диске сохранит результаты между сеансами. Для локального запуска с интернетом используйте Python 3.11 в отдельном окружении.
+
+```bash
+python3 -m venv .env-project
+source .env-project/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m src.data verify Siqers/CSCI1409-Review-Classification "$(git log -1 --format=%H -- data/test.csv)"
+python -m src.train all
+python -m src.plots
+```
+
+В репозитории есть готовые `data/train.csv` и `data/val.csv`. Они воспроизводятся командой `python -m src.synthetic`. Каждая строка помечена synthetic=1. Есть 50 учебных смысловых групп по три языковые версии и три варианта начала, всего 450 строк. Для проверки взяты другие 15 групп по три языковые версии, всего 45 строк. Варианты одной группы остаются вместе. Проверяются совпадения после нормализации Unicode, регистра, пробелов и пунктуации. Близкие перефразирования могут сохраниться. Объём самостоятельных фраз мал. Синтетический язык и баланс классов могут дать слишком оптимистичную оценку на validation.
+
+| Модель | Представление | Эпохи | Шаг AdamW | Начальные числа |
+|---|---|---:|---:|---|
+| lstm | Словарь только по train, PAD=0, UNK=1, вектор 96, однонаправленная LSTM 96, dropout 0,25 | 12 | 0,003 | 42, 123, 2025 |
+| distilbert | [Многоязычный DistilBERT, фиксированная версия](https://huggingface.co/distilbert/distilbert-base-multilingual-cased/tree/45c032ab32cc946ad88a166f7cb282f58c753c2e), обновление всех слоёв | 5 | 0,00003 | 42, 123, 2025 |
+| frozen | Тот же DistilBERT с фиксированной базой и обучаемой головой | 5 | 0,00003 | 42 |
+
+Вход — только текст, максимум 96 токенов соответствующего токенизатора. Размер пакета 16, weight decay 0,01, ограничение нормы градиента 1. Функция потерь — перекрёстная энтропия для одного из пяти классов. Выбирается первая эпоха с наибольшим validation macro-F1. Дополнительный опыт сравнивает frozen и distilbert при seed 42. Команда `all` пропускает сохранённые модели. На разных устройствах возможны численные различия.
+
+В чистой рабочей копии можно вместо `all` выполнить семь отдельных запусков в том же порядке.
+
+```bash
+python -m src.train lstm --seed 42
+python -m src.train lstm --seed 123
+python -m src.train lstm --seed 2025
+python -m src.train distilbert --seed 42
+python -m src.train distilbert --seed 123
+python -m src.train distilbert --seed 2025
+python -m src.train frozen --seed 42
+python -m src.plots
+```
+
+В `results/experiments.csv` попадают начало, завершение и ошибки запусков. У каждого успешного запуска есть JSON с командой, версиями, устройством, хешами данных и лучшей эпохой. CSV с потерями и график `results/loss.png` помогают увидеть переобучение. До перехода к тесту завершите выбор настроек на validation.
+
+## 4. Один итоговый проход
+
+```bash
+python -m src.evaluate final
+python -m src.plots
+python -m src.evaluate recompute
+```
+
+Первая команда требует семь обученных версий. После начала итоговой оценки обучение блокируется. При прерывании уже записанные прогнозы пропускаются. Последняя команда только читает прогнозы и тест, работает без PyTorch и весов. В `results/final` сохраняются таблицы по ID, `scores.json`, `summary.csv`, матрицы ошибок и `errors.csv`. В матрице строки соответствуют разметке, столбцы прогнозам. Порядок классов совпадает с таблицей правил.
+
+Accuracy — доля верных ответов. F1 класса равен удвоенному числу верных попаданий в этот класс, делённому на сумму числа его истинных и предсказанных примеров. При нулевом знаменателе используется 0. Macro-F1 — среднее пяти F1 с равными весами. Даже отсутствующий класс входит в этот набор, что важно при малой выборке. У основных моделей указаны среднее и выборочное стандартное отклонение по трём seed. Для языковой группы меньше 20 текстов выводится только размер и примеры в small_groups.csv при наличии строк. Если группа пуста, честно отметьте отсутствие данных.
+
+## 5. Разбор и сдача
+
+1. В `results/final/errors.csv` заполните cause и explanation для минимум десяти разных ошибок. Укажите, какие слова могли ввести модель в заблуждение. Рассмотрите каждый представленный язык. Возможны смешение похвалы и жалобы, опечатка, смена языка, неизвестное слово, потеря конца текста. Проверяйте гипотезы на конкретных примерах. Если ошибок меньше десяти, покажите все и сообщите преподавателю об ограничении.
+2. Найдите реальный неудачный результат, например по validation. Сравните цифры и отделите наблюдение от предположения о причине. Запишите короткие выводы в `docs/analysis.json` и вставьте публичную ссылку на архив весов в weights_url. Архив должен содержать папку weights. Сами веса в Git не добавляйте.
+3. Запустите `python -m src.documents`. Пока нет результатов, десяти разобранных ошибок и заполненных выводов, PDF отмечены как черновики. Проверьте текст, факты, раскрытие использования ИИ и вёрстку. Опубликуйте финальные материалы и результаты вместе с журналом и прогнозами, сохранив историю теста.
+4. На защите распакуйте веса заранее в корень проекта, проверьте единственную ячейку [demo.ipynb](demo.ipynb) на новом отзыве и прочитайте [памятку](docs/defense.md). В Teams нужны ссылка на репозиторий, отчёт на 1–2 страницах и до пяти слайдов.

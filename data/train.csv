@@ -1,0 +1,451 @@
+id,text,language,label,source,synthetic,group
+train-wrong_item-0-ru-0,"Выбрал красный, в коробке белый.",ru,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-ru-1,"Заказал для дома. Выбрал красный, в коробке белый.",ru,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-ru-2,"Пишу о покупке. Выбрал красный, в коробке белый.",ru,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-kk-0,"Қызылын таңдадым, ақ түсті келді.",kk,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-kk-1,"Үйге алдым. Қызылын таңдадым, ақ түсті келді.",kk,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-kk-2,"Пікір қалдырайын. Қызылын таңдадым, ақ түсті келді.",kk,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-mixed-0,"Қызылын сұрадым, а получил белый.",mixed,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-mixed-1,"Үйге алдым. Қызылын сұрадым, а получил белый.",mixed,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-0-mixed-2,"Пікір қалдырайын. Қызылын сұрадым, а получил белый.",mixed,wrong_item,synthetic,1,train-wrong_item-0
+train-wrong_item-1-ru-0,Вместо набора положили одну штуку.,ru,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-ru-1,Заказал для дома. Вместо набора положили одну штуку.,ru,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-ru-2,Пишу о покупке. Вместо набора положили одну штуку.,ru,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-kk-0,Жиынтықтың орнына біреуін ғана салған.,kk,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-kk-1,Үйге алдым. Жиынтықтың орнына біреуін ғана салған.,kk,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-kk-2,Пікір қалдырайын. Жиынтықтың орнына біреуін ғана салған.,kk,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-mixed-0,"Жиынтық алдым, внутри одна штука.",mixed,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-mixed-1,"Үйге алдым. Жиынтық алдым, внутри одна штука.",mixed,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-1-mixed-2,"Пікір қалдырайын. Жиынтық алдым, внутри одна штука.",mixed,wrong_item,synthetic,1,train-wrong_item-1
+train-wrong_item-2-ru-0,Заказ был на другую модель.,ru,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-ru-1,Заказал для дома. Заказ был на другую модель.,ru,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-ru-2,Пишу о покупке. Заказ был на другую модель.,ru,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-kk-0,Мен басқа үлгіге тапсырыс бергенмін.,kk,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-kk-1,Үйге алдым. Мен басқа үлгіге тапсырыс бергенмін.,kk,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-kk-2,Пікір қалдырайын. Мен басқа үлгіге тапсырыс бергенмін.,kk,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-mixed-0,"Басқа үлгіні сұрадым, модель не та.",mixed,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-mixed-1,"Үйге алдым. Басқа үлгіні сұрадым, модель не та.",mixed,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-2-mixed-2,"Пікір қалдырайын. Басқа үлгіні сұрадым, модель не та.",mixed,wrong_item,synthetic,1,train-wrong_item-2
+train-wrong_item-3-ru-0,Прислали не тот размер.,ru,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-ru-1,Заказал для дома. Прислали не тот размер.,ru,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-ru-2,Пишу о покупке. Прислали не тот размер.,ru,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-kk-0,Басқа өлшем жіберіпті.,kk,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-kk-1,Үйге алдым. Басқа өлшем жіберіпті.,kk,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-kk-2,Пікір қалдырайын. Басқа өлшем жіберіпті.,kk,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-mixed-0,"Өлшемі дұрыс емес, заказывал побольше.",mixed,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-mixed-1,"Үйге алдым. Өлшемі дұрыс емес, заказывал побольше.",mixed,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-3-mixed-2,"Пікір қалдырайын. Өлшемі дұрыс емес, заказывал побольше.",mixed,wrong_item,synthetic,1,train-wrong_item-3
+train-wrong_item-4-ru-0,"Указаны две насадки, а в комплекте одна.",ru,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-ru-1,"Заказал для дома. Указаны две насадки, а в комплекте одна.",ru,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-ru-2,"Пишу о покупке. Указаны две насадки, а в комплекте одна.",ru,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-kk-0,"Екі саптама деп жазылған, біреуі ғана бар.",kk,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-kk-1,"Үйге алдым. Екі саптама деп жазылған, біреуі ғана бар.",kk,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-kk-2,"Пікір қалдырайын. Екі саптама деп жазылған, біреуі ғана бар.",kk,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-mixed-0,"Екі саптама болу керек, положили одну.",mixed,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-mixed-1,"Үйге алдым. Екі саптама болу керек, положили одну.",mixed,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-4-mixed-2,"Пікір қалдырайын. Екі саптама болу керек, положили одну.",mixed,wrong_item,synthetic,1,train-wrong_item-4
+train-wrong_item-5-ru-0,"Доставили быстро, но перепутали артикул.",ru,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-ru-1,"Заказал для дома. Доставили быстро, но перепутали артикул.",ru,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-ru-2,"Пишу о покупке. Доставили быстро, но перепутали артикул.",ru,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-kk-0,"Тез әкелді, бірақ тауар кодын шатастырды.",kk,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-kk-1,"Үйге алдым. Тез әкелді, бірақ тауар кодын шатастырды.",kk,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-kk-2,"Пікір қалдырайын. Тез әкелді, бірақ тауар кодын шатастырды.",kk,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-mixed-0,"Тез келді, но перепутали товар.",mixed,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-mixed-1,"Үйге алдым. Тез келді, но перепутали товар.",mixed,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-5-mixed-2,"Пікір қалдырайын. Тез келді, но перепутали товар.",mixed,wrong_item,synthetic,1,train-wrong_item-5
+train-wrong_item-6-ru-0,"Покупала с чехлом, пришло без него.",ru,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-ru-1,"Заказал для дома. Покупала с чехлом, пришло без него.",ru,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-ru-2,"Пишу о покупке. Покупала с чехлом, пришло без него.",ru,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-kk-0,"Қаппен бірге алған едім, қап жоқ.",kk,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-kk-1,"Үйге алдым. Қаппен бірге алған едім, қап жоқ.",kk,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-kk-2,"Пікір қалдырайын. Қаппен бірге алған едім, қап жоқ.",kk,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-mixed-0,"Қабы жоқ, хотя был в комплекте.",mixed,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-mixed-1,"Үйге алдым. Қабы жоқ, хотя был в комплекте.",mixed,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-6-mixed-2,"Пікір қалдырайын. Қабы жоқ, хотя был в комплекте.",mixed,wrong_item,synthetic,1,train-wrong_item-6
+train-wrong_item-7-ru-0,"Заказывал матовый вариант, получил глянцевый.",ru,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-ru-1,"Заказал для дома. Заказывал матовый вариант, получил глянцевый.",ru,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-ru-2,"Пишу о покупке. Заказывал матовый вариант, получил глянцевый.",ru,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-kk-0,"Күңгірт түрін алдым, жылтыры келді.",kk,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-kk-1,"Үйге алдым. Күңгірт түрін алдым, жылтыры келді.",kk,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-kk-2,"Пікір қалдырайын. Күңгірт түрін алдым, жылтыры келді.",kk,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-mixed-0,"Жылтыр түрі келді, а нужен матовый.",mixed,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-mixed-1,"Үйге алдым. Жылтыр түрі келді, а нужен матовый.",mixed,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-7-mixed-2,"Пікір қалдырайын. Жылтыр түрі келді, а нужен матовый.",mixed,wrong_item,synthetic,1,train-wrong_item-7
+train-wrong_item-8-ru-0,"Вместо нового товара прислали другой, с витрины.",ru,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-ru-1,"Заказал для дома. Вместо нового товара прислали другой, с витрины.",ru,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-ru-2,"Пишу о покупке. Вместо нового товара прислали другой, с витрины.",ru,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-kk-0,Жаңа тауардың орнына көрмедегісін берді.,kk,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-kk-1,Үйге алдым. Жаңа тауардың орнына көрмедегісін берді.,kk,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-kk-2,Пікір қалдырайын. Жаңа тауардың орнына көрмедегісін берді.,kk,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-mixed-0,"Жаңасын алғанмын, прислали витринный экземпляр.",mixed,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-mixed-1,"Үйге алдым. Жаңасын алғанмын, прислали витринный экземпляр.",mixed,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-8-mixed-2,"Пікір қалдырайын. Жаңасын алғанмын, прислали витринный экземпляр.",mixed,wrong_item,synthetic,1,train-wrong_item-8
+train-wrong_item-9-ru-0,"Брал старшую версию, прислали базовую.",ru,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-ru-1,"Заказал для дома. Брал старшую версию, прислали базовую.",ru,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-ru-2,"Пишу о покупке. Брал старшую версию, прислали базовую.",ru,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-kk-0,"Қымбат нұсқаны алдым, арзаны келді.",kk,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-kk-1,"Үйге алдым. Қымбат нұсқаны алдым, арзаны келді.",kk,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-kk-2,"Пікір қалдырайын. Қымбат нұсқаны алдым, арзаны келді.",kk,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-mixed-0,"Қымбат түрін таңдадым, пришла базовая версия.",mixed,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-mixed-1,"Үйге алдым. Қымбат түрін таңдадым, пришла базовая версия.",mixed,wrong_item,synthetic,1,train-wrong_item-9
+train-wrong_item-9-mixed-2,"Пікір қалдырайын. Қымбат түрін таңдадым, пришла базовая версия.",mixed,wrong_item,synthetic,1,train-wrong_item-9
+train-quality-0-ru-0,"Сперва понравилось, потом треснул корпус.",ru,quality,synthetic,1,train-quality-0
+train-quality-0-ru-1,"Заказал для дома. Сперва понравилось, потом треснул корпус.",ru,quality,synthetic,1,train-quality-0
+train-quality-0-ru-2,"Пишу о покупке. Сперва понравилось, потом треснул корпус.",ru,quality,synthetic,1,train-quality-0
+train-quality-0-kk-0,"Алғашында ұнады, кейін сырты жарылды.",kk,quality,synthetic,1,train-quality-0
+train-quality-0-kk-1,"Үйге алдым. Алғашында ұнады, кейін сырты жарылды.",kk,quality,synthetic,1,train-quality-0
+train-quality-0-kk-2,"Пікір қалдырайын. Алғашында ұнады, кейін сырты жарылды.",kk,quality,synthetic,1,train-quality-0
+train-quality-0-mixed-0,"Басында ұнады, потом корпус треснул.",mixed,quality,synthetic,1,train-quality-0
+train-quality-0-mixed-1,"Үйге алдым. Басында ұнады, потом корпус треснул.",mixed,quality,synthetic,1,train-quality-0
+train-quality-0-mixed-2,"Пікір қалдырайын. Басында ұнады, потом корпус треснул.",mixed,quality,synthetic,1,train-quality-0
+train-quality-1-ru-0,Кнопка перестала нажиматься.,ru,quality,synthetic,1,train-quality-1
+train-quality-1-ru-1,Заказал для дома. Кнопка перестала нажиматься.,ru,quality,synthetic,1,train-quality-1
+train-quality-1-ru-2,Пишу о покупке. Кнопка перестала нажиматься.,ru,quality,synthetic,1,train-quality-1
+train-quality-1-kk-0,Түймесі басылмай қалды.,kk,quality,synthetic,1,train-quality-1
+train-quality-1-kk-1,Үйге алдым. Түймесі басылмай қалды.,kk,quality,synthetic,1,train-quality-1
+train-quality-1-kk-2,Пікір қалдырайын. Түймесі басылмай қалды.,kk,quality,synthetic,1,train-quality-1
+train-quality-1-mixed-0,"Түймесі істемейді, вообще не нажимается.",mixed,quality,synthetic,1,train-quality-1
+train-quality-1-mixed-1,"Үйге алдым. Түймесі істемейді, вообще не нажимается.",mixed,quality,synthetic,1,train-quality-1
+train-quality-1-mixed-2,"Пікір қалдырайын. Түймесі істемейді, вообще не нажимается.",mixed,quality,synthetic,1,train-quality-1
+train-quality-2-ru-0,"Слабый аккумулятор, быстро разряжается.",ru,quality,synthetic,1,train-quality-2
+train-quality-2-ru-1,"Заказал для дома. Слабый аккумулятор, быстро разряжается.",ru,quality,synthetic,1,train-quality-2
+train-quality-2-ru-2,"Пишу о покупке. Слабый аккумулятор, быстро разряжается.",ru,quality,synthetic,1,train-quality-2
+train-quality-2-kk-0,Қуаты тез таусылады.,kk,quality,synthetic,1,train-quality-2
+train-quality-2-kk-1,Үйге алдым. Қуаты тез таусылады.,kk,quality,synthetic,1,train-quality-2
+train-quality-2-kk-2,Пікір қалдырайын. Қуаты тез таусылады.,kk,quality,synthetic,1,train-quality-2
+train-quality-2-mixed-0,"Қуаты аз, быстро разряжается.",mixed,quality,synthetic,1,train-quality-2
+train-quality-2-mixed-1,"Үйге алдым. Қуаты аз, быстро разряжается.",mixed,quality,synthetic,1,train-quality-2
+train-quality-2-mixed-2,"Пікір қалдырайын. Қуаты аз, быстро разряжается.",mixed,quality,synthetic,1,train-quality-2
+train-quality-3-ru-0,При работе сильно гудит.,ru,quality,synthetic,1,train-quality-3
+train-quality-3-ru-1,Заказал для дома. При работе сильно гудит.,ru,quality,synthetic,1,train-quality-3
+train-quality-3-ru-2,Пишу о покупке. При работе сильно гудит.,ru,quality,synthetic,1,train-quality-3
+train-quality-3-kk-0,Істегенде қатты шулайды.,kk,quality,synthetic,1,train-quality-3
+train-quality-3-kk-1,Үйге алдым. Істегенде қатты шулайды.,kk,quality,synthetic,1,train-quality-3
+train-quality-3-kk-2,Пікір қалдырайын. Істегенде қатты шулайды.,kk,quality,synthetic,1,train-quality-3
+train-quality-3-mixed-0,"Қатты шулайды, невозможно слушать.",mixed,quality,synthetic,1,train-quality-3
+train-quality-3-mixed-1,"Үйге алдым. Қатты шулайды, невозможно слушать.",mixed,quality,synthetic,1,train-quality-3
+train-quality-3-mixed-2,"Пікір қалдырайын. Қатты шулайды, невозможно слушать.",mixed,quality,synthetic,1,train-quality-3
+train-quality-4-ru-0,Отказало через неделю.,ru,quality,synthetic,1,train-quality-4
+train-quality-4-ru-1,Заказал для дома. Отказало через неделю.,ru,quality,synthetic,1,train-quality-4
+train-quality-4-ru-2,Пишу о покупке. Отказало через неделю.,ru,quality,synthetic,1,train-quality-4
+train-quality-4-kk-0,Бір аптадан соң бұзылды.,kk,quality,synthetic,1,train-quality-4
+train-quality-4-kk-1,Үйге алдым. Бір аптадан соң бұзылды.,kk,quality,synthetic,1,train-quality-4
+train-quality-4-kk-2,Пікір қалдырайын. Бір аптадан соң бұзылды.,kk,quality,synthetic,1,train-quality-4
+train-quality-4-mixed-0,"Бір апта өтті, больше не работает.",mixed,quality,synthetic,1,train-quality-4
+train-quality-4-mixed-1,"Үйге алдым. Бір апта өтті, больше не работает.",mixed,quality,synthetic,1,train-quality-4
+train-quality-4-mixed-2,"Пікір қалдырайын. Бір апта өтті, больше не работает.",mixed,quality,synthetic,1,train-quality-4
+train-quality-5-ru-0,Не устраивает качество сборки.,ru,quality,synthetic,1,train-quality-5
+train-quality-5-ru-1,Заказал для дома. Не устраивает качество сборки.,ru,quality,synthetic,1,train-quality-5
+train-quality-5-ru-2,Пишу о покупке. Не устраивает качество сборки.,ru,quality,synthetic,1,train-quality-5
+train-quality-5-kk-0,Құрастырылуы көңілімнен шықпады.,kk,quality,synthetic,1,train-quality-5
+train-quality-5-kk-1,Үйге алдым. Құрастырылуы көңілімнен шықпады.,kk,quality,synthetic,1,train-quality-5
+train-quality-5-kk-2,Пікір қалдырайын. Құрастырылуы көңілімнен шықпады.,kk,quality,synthetic,1,train-quality-5
+train-quality-5-mixed-0,"Сапасы нашар, детали шатаются.",mixed,quality,synthetic,1,train-quality-5
+train-quality-5-mixed-1,"Үйге алдым. Сапасы нашар, детали шатаются.",mixed,quality,synthetic,1,train-quality-5
+train-quality-5-mixed-2,"Пікір қалдырайын. Сапасы нашар, детали шатаются.",mixed,quality,synthetic,1,train-quality-5
+train-quality-6-ru-0,После включения пахнет гарью.,ru,quality,synthetic,1,train-quality-6
+train-quality-6-ru-1,Заказал для дома. После включения пахнет гарью.,ru,quality,synthetic,1,train-quality-6
+train-quality-6-ru-2,Пишу о покупке. После включения пахнет гарью.,ru,quality,synthetic,1,train-quality-6
+train-quality-6-kk-0,Қосқанда күйік иісі шығады.,kk,quality,synthetic,1,train-quality-6
+train-quality-6-kk-1,Үйге алдым. Қосқанда күйік иісі шығады.,kk,quality,synthetic,1,train-quality-6
+train-quality-6-kk-2,Пікір қалдырайын. Қосқанда күйік иісі шығады.,kk,quality,synthetic,1,train-quality-6
+train-quality-6-mixed-0,"Қосып едім, пахнет горелым.",mixed,quality,synthetic,1,train-quality-6
+train-quality-6-mixed-1,"Үйге алдым. Қосып едім, пахнет горелым.",mixed,quality,synthetic,1,train-quality-6
+train-quality-6-mixed-2,"Пікір қалдырайын. Қосып едім, пахнет горелым.",mixed,quality,synthetic,1,train-quality-6
+train-quality-7-ru-0,"Доставили в срок, но совсем не включается.",ru,quality,synthetic,1,train-quality-7
+train-quality-7-ru-1,"Заказал для дома. Доставили в срок, но совсем не включается.",ru,quality,synthetic,1,train-quality-7
+train-quality-7-ru-2,"Пишу о покупке. Доставили в срок, но совсем не включается.",ru,quality,synthetic,1,train-quality-7
+train-quality-7-kk-0,"Уақытында келді, бірақ қосылмайды.",kk,quality,synthetic,1,train-quality-7
+train-quality-7-kk-1,"Үйге алдым. Уақытында келді, бірақ қосылмайды.",kk,quality,synthetic,1,train-quality-7
+train-quality-7-kk-2,"Пікір қалдырайын. Уақытында келді, бірақ қосылмайды.",kk,quality,synthetic,1,train-quality-7
+train-quality-7-mixed-0,"Доставка вовремя, бірақ өзі қосылмайды.",mixed,quality,synthetic,1,train-quality-7
+train-quality-7-mixed-1,"Үйге алдым. Доставка вовремя, бірақ өзі қосылмайды.",mixed,quality,synthetic,1,train-quality-7
+train-quality-7-mixed-2,"Пікір қалдырайын. Доставка вовремя, бірақ өзі қосылмайды.",mixed,quality,synthetic,1,train-quality-7
+train-quality-8-ru-0,"Слишком хрупкий пластик, своих денег не стоит.",ru,quality,synthetic,1,train-quality-8
+train-quality-8-ru-1,"Заказал для дома. Слишком хрупкий пластик, своих денег не стоит.",ru,quality,synthetic,1,train-quality-8
+train-quality-8-ru-2,"Пишу о покупке. Слишком хрупкий пластик, своих денег не стоит.",ru,quality,synthetic,1,train-quality-8
+train-quality-8-kk-0,"Пластигі тым жұқа, бағасына сай емес.",kk,quality,synthetic,1,train-quality-8
+train-quality-8-kk-1,"Үйге алдым. Пластигі тым жұқа, бағасына сай емес.",kk,quality,synthetic,1,train-quality-8
+train-quality-8-kk-2,"Пікір қалдырайын. Пластигі тым жұқа, бағасына сай емес.",kk,quality,synthetic,1,train-quality-8
+train-quality-8-mixed-0,"Бағасы жоғары, а пластик хрупкий.",mixed,quality,synthetic,1,train-quality-8
+train-quality-8-mixed-1,"Үйге алдым. Бағасы жоғары, а пластик хрупкий.",mixed,quality,synthetic,1,train-quality-8
+train-quality-8-mixed-2,"Пікір қалдырайын. Бағасы жоғары, а пластик хрупкий.",mixed,quality,synthetic,1,train-quality-8
+train-quality-9-ru-0,Не справляется даже с простой задачей.,ru,quality,synthetic,1,train-quality-9
+train-quality-9-ru-1,Заказал для дома. Не справляется даже с простой задачей.,ru,quality,synthetic,1,train-quality-9
+train-quality-9-ru-2,Пишу о покупке. Не справляется даже с простой задачей.,ru,quality,synthetic,1,train-quality-9
+train-quality-9-kk-0,Қарапайым жұмысты да атқара алмайды.,kk,quality,synthetic,1,train-quality-9
+train-quality-9-kk-1,Үйге алдым. Қарапайым жұмысты да атқара алмайды.,kk,quality,synthetic,1,train-quality-9
+train-quality-9-kk-2,Пікір қалдырайын. Қарапайым жұмысты да атқара алмайды.,kk,quality,synthetic,1,train-quality-9
+train-quality-9-mixed-0,"Күші жетпейді, очень слабая мощность.",mixed,quality,synthetic,1,train-quality-9
+train-quality-9-mixed-1,"Үйге алдым. Күші жетпейді, очень слабая мощность.",mixed,quality,synthetic,1,train-quality-9
+train-quality-9-mixed-2,"Пікір қалдырайын. Күші жетпейді, очень слабая мощность.",mixed,quality,synthetic,1,train-quality-9
+train-delivery-0-ru-0,Курьер опоздал на два часа.,ru,delivery,synthetic,1,train-delivery-0
+train-delivery-0-ru-1,Заказал для дома. Курьер опоздал на два часа.,ru,delivery,synthetic,1,train-delivery-0
+train-delivery-0-ru-2,Пишу о покупке. Курьер опоздал на два часа.,ru,delivery,synthetic,1,train-delivery-0
+train-delivery-0-kk-0,Курьер екі сағат кешікті.,kk,delivery,synthetic,1,train-delivery-0
+train-delivery-0-kk-1,Үйге алдым. Курьер екі сағат кешікті.,kk,delivery,synthetic,1,train-delivery-0
+train-delivery-0-kk-2,Пікір қалдырайын. Курьер екі сағат кешікті.,kk,delivery,synthetic,1,train-delivery-0
+train-delivery-0-mixed-0,"Екі сағат күттім, курьер опоздал.",mixed,delivery,synthetic,1,train-delivery-0
+train-delivery-0-mixed-1,"Үйге алдым. Екі сағат күттім, курьер опоздал.",mixed,delivery,synthetic,1,train-delivery-0
+train-delivery-0-mixed-2,"Пікір қалдырайын. Екі сағат күттім, курьер опоздал.",mixed,delivery,synthetic,1,train-delivery-0
+train-delivery-1-ru-0,"Товар хороший, но упаковку порвали.",ru,delivery,synthetic,1,train-delivery-1
+train-delivery-1-ru-1,"Заказал для дома. Товар хороший, но упаковку порвали.",ru,delivery,synthetic,1,train-delivery-1
+train-delivery-1-ru-2,"Пишу о покупке. Товар хороший, но упаковку порвали.",ru,delivery,synthetic,1,train-delivery-1
+train-delivery-1-kk-0,"Тауар жақсы, бірақ қаптамасы жыртылған.",kk,delivery,synthetic,1,train-delivery-1
+train-delivery-1-kk-1,"Үйге алдым. Тауар жақсы, бірақ қаптамасы жыртылған.",kk,delivery,synthetic,1,train-delivery-1
+train-delivery-1-kk-2,"Пікір қалдырайын. Тауар жақсы, бірақ қаптамасы жыртылған.",kk,delivery,synthetic,1,train-delivery-1
+train-delivery-1-mixed-0,"Өзі жақсы, но упаковка разорвана.",mixed,delivery,synthetic,1,train-delivery-1
+train-delivery-1-mixed-1,"Үйге алдым. Өзі жақсы, но упаковка разорвана.",mixed,delivery,synthetic,1,train-delivery-1
+train-delivery-1-mixed-2,"Пікір қалдырайын. Өзі жақсы, но упаковка разорвана.",mixed,delivery,synthetic,1,train-delivery-1
+train-delivery-2-ru-0,Никак не дождусь возврата денег.,ru,delivery,synthetic,1,train-delivery-2
+train-delivery-2-ru-1,Заказал для дома. Никак не дождусь возврата денег.,ru,delivery,synthetic,1,train-delivery-2
+train-delivery-2-ru-2,Пишу о покупке. Никак не дождусь возврата денег.,ru,delivery,synthetic,1,train-delivery-2
+train-delivery-2-kk-0,Ақшамды әлі қайтармады.,kk,delivery,synthetic,1,train-delivery-2
+train-delivery-2-kk-1,Үйге алдым. Ақшамды әлі қайтармады.,kk,delivery,synthetic,1,train-delivery-2
+train-delivery-2-kk-2,Пікір қалдырайын. Ақшамды әлі қайтармады.,kk,delivery,synthetic,1,train-delivery-2
+train-delivery-2-mixed-0,"Ақшамды қайтармады, жду возврата.",mixed,delivery,synthetic,1,train-delivery-2
+train-delivery-2-mixed-1,"Үйге алдым. Ақшамды қайтармады, жду возврата.",mixed,delivery,synthetic,1,train-delivery-2
+train-delivery-2-mixed-2,"Пікір қалдырайын. Ақшамды қайтармады, жду возврата.",mixed,delivery,synthetic,1,train-delivery-2
+train-delivery-3-ru-0,В поддержке не отвечают.,ru,delivery,synthetic,1,train-delivery-3
+train-delivery-3-ru-1,Заказал для дома. В поддержке не отвечают.,ru,delivery,synthetic,1,train-delivery-3
+train-delivery-3-ru-2,Пишу о покупке. В поддержке не отвечают.,ru,delivery,synthetic,1,train-delivery-3
+train-delivery-3-kk-0,Қолдау қызметі жауап бермейді.,kk,delivery,synthetic,1,train-delivery-3
+train-delivery-3-kk-1,Үйге алдым. Қолдау қызметі жауап бермейді.,kk,delivery,synthetic,1,train-delivery-3
+train-delivery-3-kk-2,Пікір қалдырайын. Қолдау қызметі жауап бермейді.,kk,delivery,synthetic,1,train-delivery-3
+train-delivery-3-mixed-0,"Жауап жоқ, поддержка молчит.",mixed,delivery,synthetic,1,train-delivery-3
+train-delivery-3-mixed-1,"Үйге алдым. Жауап жоқ, поддержка молчит.",mixed,delivery,synthetic,1,train-delivery-3
+train-delivery-3-mixed-2,"Пікір қалдырайын. Жауап жоқ, поддержка молчит.",mixed,delivery,synthetic,1,train-delivery-3
+train-delivery-4-ru-0,Доставку перенесли без звонка.,ru,delivery,synthetic,1,train-delivery-4
+train-delivery-4-ru-1,Заказал для дома. Доставку перенесли без звонка.,ru,delivery,synthetic,1,train-delivery-4
+train-delivery-4-ru-2,Пишу о покупке. Доставку перенесли без звонка.,ru,delivery,synthetic,1,train-delivery-4
+train-delivery-4-kk-0,Ескертпей жеткізу күнін ауыстырды.,kk,delivery,synthetic,1,train-delivery-4
+train-delivery-4-kk-1,Үйге алдым. Ескертпей жеткізу күнін ауыстырды.,kk,delivery,synthetic,1,train-delivery-4
+train-delivery-4-kk-2,Пікір қалдырайын. Ескертпей жеткізу күнін ауыстырды.,kk,delivery,synthetic,1,train-delivery-4
+train-delivery-4-mixed-0,"Хабар бермеді, доставку перенесли.",mixed,delivery,synthetic,1,train-delivery-4
+train-delivery-4-mixed-1,"Үйге алдым. Хабар бермеді, доставку перенесли.",mixed,delivery,synthetic,1,train-delivery-4
+train-delivery-4-mixed-2,"Пікір қалдырайын. Хабар бермеді, доставку перенесли.",mixed,delivery,synthetic,1,train-delivery-4
+train-delivery-5-ru-0,В магазине нагрубили.,ru,delivery,synthetic,1,train-delivery-5
+train-delivery-5-ru-1,Заказал для дома. В магазине нагрубили.,ru,delivery,synthetic,1,train-delivery-5
+train-delivery-5-ru-2,Пишу о покупке. В магазине нагрубили.,ru,delivery,synthetic,1,train-delivery-5
+train-delivery-5-kk-0,Дүкенде дөрекі сөйледі.,kk,delivery,synthetic,1,train-delivery-5
+train-delivery-5-kk-1,Үйге алдым. Дүкенде дөрекі сөйледі.,kk,delivery,synthetic,1,train-delivery-5
+train-delivery-5-kk-2,Пікір қалдырайын. Дүкенде дөрекі сөйледі.,kk,delivery,synthetic,1,train-delivery-5
+train-delivery-5-mixed-0,"Дүкенге бардым, продавец нагрубил.",mixed,delivery,synthetic,1,train-delivery-5
+train-delivery-5-mixed-1,"Үйге алдым. Дүкенге бардым, продавец нагрубил.",mixed,delivery,synthetic,1,train-delivery-5
+train-delivery-5-mixed-2,"Пікір қалдырайын. Дүкенге бардым, продавец нагрубил.",mixed,delivery,synthetic,1,train-delivery-5
+train-delivery-6-ru-0,Посылку оставили под дождём.,ru,delivery,synthetic,1,train-delivery-6
+train-delivery-6-ru-1,Заказал для дома. Посылку оставили под дождём.,ru,delivery,synthetic,1,train-delivery-6
+train-delivery-6-ru-2,Пишу о покупке. Посылку оставили под дождём.,ru,delivery,synthetic,1,train-delivery-6
+train-delivery-6-kk-0,Сәлемдемені жаңбыр астында қалдырған.,kk,delivery,synthetic,1,train-delivery-6
+train-delivery-6-kk-1,Үйге алдым. Сәлемдемені жаңбыр астында қалдырған.,kk,delivery,synthetic,1,train-delivery-6
+train-delivery-6-kk-2,Пікір қалдырайын. Сәлемдемені жаңбыр астында қалдырған.,kk,delivery,synthetic,1,train-delivery-6
+train-delivery-6-mixed-0,"Қорап су болыпты, оставили под дождём.",mixed,delivery,synthetic,1,train-delivery-6
+train-delivery-6-mixed-1,"Үйге алдым. Қорап су болыпты, оставили под дождём.",mixed,delivery,synthetic,1,train-delivery-6
+train-delivery-6-mixed-2,"Пікір қалдырайын. Қорап су болыпты, оставили под дождём.",mixed,delivery,synthetic,1,train-delivery-6
+train-delivery-7-ru-0,Пришлось самому ехать за заказом вместо доставки.,ru,delivery,synthetic,1,train-delivery-7
+train-delivery-7-ru-1,Заказал для дома. Пришлось самому ехать за заказом вместо доставки.,ru,delivery,synthetic,1,train-delivery-7
+train-delivery-7-ru-2,Пишу о покупке. Пришлось самому ехать за заказом вместо доставки.,ru,delivery,synthetic,1,train-delivery-7
+train-delivery-7-kk-0,"Үйге әкелмеді, өзім барып алдым.",kk,delivery,synthetic,1,train-delivery-7
+train-delivery-7-kk-1,"Үйге алдым. Үйге әкелмеді, өзім барып алдым.",kk,delivery,synthetic,1,train-delivery-7
+train-delivery-7-kk-2,"Пікір қалдырайын. Үйге әкелмеді, өзім барып алдым.",kk,delivery,synthetic,1,train-delivery-7
+train-delivery-7-mixed-0,"Өзім алып кеттім, доставку отменили.",mixed,delivery,synthetic,1,train-delivery-7
+train-delivery-7-mixed-1,"Үйге алдым. Өзім алып кеттім, доставку отменили.",mixed,delivery,synthetic,1,train-delivery-7
+train-delivery-7-mixed-2,"Пікір қалдырайын. Өзім алып кеттім, доставку отменили.",mixed,delivery,synthetic,1,train-delivery-7
+train-delivery-8-ru-0,"Не приняли обратно, хотя обещали.",ru,delivery,synthetic,1,train-delivery-8
+train-delivery-8-ru-1,"Заказал для дома. Не приняли обратно, хотя обещали.",ru,delivery,synthetic,1,train-delivery-8
+train-delivery-8-ru-2,"Пишу о покупке. Не приняли обратно, хотя обещали.",ru,delivery,synthetic,1,train-delivery-8
+train-delivery-8-kk-0,Уәде берсе де кері қабылдамады.,kk,delivery,synthetic,1,train-delivery-8
+train-delivery-8-kk-1,Үйге алдым. Уәде берсе де кері қабылдамады.,kk,delivery,synthetic,1,train-delivery-8
+train-delivery-8-kk-2,Пікір қалдырайын. Уәде берсе де кері қабылдамады.,kk,delivery,synthetic,1,train-delivery-8
+train-delivery-8-mixed-0,"Уәде берген еді, отказали в возврате.",mixed,delivery,synthetic,1,train-delivery-8
+train-delivery-8-mixed-1,"Үйге алдым. Уәде берген еді, отказали в возврате.",mixed,delivery,synthetic,1,train-delivery-8
+train-delivery-8-mixed-2,"Пікір қалдырайын. Уәде берген еді, отказали в возврате.",mixed,delivery,synthetic,1,train-delivery-8
+train-delivery-9-ru-0,"Упаковали плохо, коробка помята.",ru,delivery,synthetic,1,train-delivery-9
+train-delivery-9-ru-1,"Заказал для дома. Упаковали плохо, коробка помята.",ru,delivery,synthetic,1,train-delivery-9
+train-delivery-9-ru-2,"Пишу о покупке. Упаковали плохо, коробка помята.",ru,delivery,synthetic,1,train-delivery-9
+train-delivery-9-kk-0,"Дұрыс орамаған, қорабы майысқан.",kk,delivery,synthetic,1,train-delivery-9
+train-delivery-9-kk-1,"Үйге алдым. Дұрыс орамаған, қорабы майысқан.",kk,delivery,synthetic,1,train-delivery-9
+train-delivery-9-kk-2,"Пікір қалдырайын. Дұрыс орамаған, қорабы майысқан.",kk,delivery,synthetic,1,train-delivery-9
+train-delivery-9-mixed-0,"Нашар орапты, коробка вся мятая.",mixed,delivery,synthetic,1,train-delivery-9
+train-delivery-9-mixed-1,"Үйге алдым. Нашар орапты, коробка вся мятая.",mixed,delivery,synthetic,1,train-delivery-9
+train-delivery-9-mixed-2,"Пікір қалдырайын. Нашар орапты, коробка вся мятая.",mixed,delivery,synthetic,1,train-delivery-9
+train-positive-0-ru-0,"Доволен покупкой, рекомендую знакомым.",ru,positive,synthetic,1,train-positive-0
+train-positive-0-ru-1,"Заказал для дома. Доволен покупкой, рекомендую знакомым.",ru,positive,synthetic,1,train-positive-0
+train-positive-0-ru-2,"Пишу о покупке. Доволен покупкой, рекомендую знакомым.",ru,positive,synthetic,1,train-positive-0
+train-positive-0-kk-0,"Сатып алғаныма ризамын, достарыма ұсынамын.",kk,positive,synthetic,1,train-positive-0
+train-positive-0-kk-1,"Үйге алдым. Сатып алғаныма ризамын, достарыма ұсынамын.",kk,positive,synthetic,1,train-positive-0
+train-positive-0-kk-2,"Пікір қалдырайын. Сатып алғаныма ризамын, достарыма ұсынамын.",kk,positive,synthetic,1,train-positive-0
+train-positive-0-mixed-0,"Өте ризамын, рекомендую друзьям.",mixed,positive,synthetic,1,train-positive-0
+train-positive-0-mixed-1,"Үйге алдым. Өте ризамын, рекомендую друзьям.",mixed,positive,synthetic,1,train-positive-0
+train-positive-0-mixed-2,"Пікір қалдырайын. Өте ризамын, рекомендую друзьям.",mixed,positive,synthetic,1,train-positive-0
+train-positive-1-ru-0,"Сделано аккуратно, работает тихо.",ru,positive,synthetic,1,train-positive-1
+train-positive-1-ru-1,"Заказал для дома. Сделано аккуратно, работает тихо.",ru,positive,synthetic,1,train-positive-1
+train-positive-1-ru-2,"Пишу о покупке. Сделано аккуратно, работает тихо.",ru,positive,synthetic,1,train-positive-1
+train-positive-1-kk-0,"Ұқыпты жасалған, тыныш істейді.",kk,positive,synthetic,1,train-positive-1
+train-positive-1-kk-1,"Үйге алдым. Ұқыпты жасалған, тыныш істейді.",kk,positive,synthetic,1,train-positive-1
+train-positive-1-kk-2,"Пікір қалдырайын. Ұқыпты жасалған, тыныш істейді.",kk,positive,synthetic,1,train-positive-1
+train-positive-1-mixed-0,"Ұқыпты жинаған, работает тихо.",mixed,positive,synthetic,1,train-positive-1
+train-positive-1-mixed-1,"Үйге алдым. Ұқыпты жинаған, работает тихо.",mixed,positive,synthetic,1,train-positive-1
+train-positive-1-mixed-2,"Пікір қалдырайын. Ұқыпты жинаған, работает тихо.",mixed,positive,synthetic,1,train-positive-1
+train-positive-2-ru-0,Спасибо продавцу за помощь с выбором.,ru,positive,synthetic,1,train-positive-2
+train-positive-2-ru-1,Заказал для дома. Спасибо продавцу за помощь с выбором.,ru,positive,synthetic,1,train-positive-2
+train-positive-2-ru-2,Пишу о покупке. Спасибо продавцу за помощь с выбором.,ru,positive,synthetic,1,train-positive-2
+train-positive-2-kk-0,Таңдауға көмектескен сатушыға рақмет.,kk,positive,synthetic,1,train-positive-2
+train-positive-2-kk-1,Үйге алдым. Таңдауға көмектескен сатушыға рақмет.,kk,positive,synthetic,1,train-positive-2
+train-positive-2-kk-2,Пікір қалдырайын. Таңдауға көмектескен сатушыға рақмет.,kk,positive,synthetic,1,train-positive-2
+train-positive-2-mixed-0,"Сатушы көмектесті, спасибо за совет.",mixed,positive,synthetic,1,train-positive-2
+train-positive-2-mixed-1,"Үйге алдым. Сатушы көмектесті, спасибо за совет.",mixed,positive,synthetic,1,train-positive-2
+train-positive-2-mixed-2,"Пікір қалдырайын. Сатушы көмектесті, спасибо за совет.",mixed,positive,synthetic,1,train-positive-2
+train-positive-3-ru-0,Отличное соотношение цены и качества.,ru,positive,synthetic,1,train-positive-3
+train-positive-3-ru-1,Заказал для дома. Отличное соотношение цены и качества.,ru,positive,synthetic,1,train-positive-3
+train-positive-3-ru-2,Пишу о покупке. Отличное соотношение цены и качества.,ru,positive,synthetic,1,train-positive-3
+train-positive-3-kk-0,Сапасы бағасына әбден сай.,kk,positive,synthetic,1,train-positive-3
+train-positive-3-kk-1,Үйге алдым. Сапасы бағасына әбден сай.,kk,positive,synthetic,1,train-positive-3
+train-positive-3-kk-2,Пікір қалдырайын. Сапасы бағасына әбден сай.,kk,positive,synthetic,1,train-positive-3
+train-positive-3-mixed-0,"Сапасы жақсы, стоит своих денег.",mixed,positive,synthetic,1,train-positive-3
+train-positive-3-mixed-1,"Үйге алдым. Сапасы жақсы, стоит своих денег.",mixed,positive,synthetic,1,train-positive-3
+train-positive-3-mixed-2,"Пікір қалдырайын. Сапасы жақсы, стоит своих денег.",mixed,positive,synthetic,1,train-positive-3
+train-positive-4-ru-0,"Нравится всей семье, удобно пользоваться.",ru,positive,synthetic,1,train-positive-4
+train-positive-4-ru-1,"Заказал для дома. Нравится всей семье, удобно пользоваться.",ru,positive,synthetic,1,train-positive-4
+train-positive-4-ru-2,"Пишу о покупке. Нравится всей семье, удобно пользоваться.",ru,positive,synthetic,1,train-positive-4
+train-positive-4-kk-0,"Бүкіл отбасымызға ұнады, қолдануға ыңғайлы.",kk,positive,synthetic,1,train-positive-4
+train-positive-4-kk-1,"Үйге алдым. Бүкіл отбасымызға ұнады, қолдануға ыңғайлы.",kk,positive,synthetic,1,train-positive-4
+train-positive-4-kk-2,"Пікір қалдырайын. Бүкіл отбасымызға ұнады, қолдануға ыңғайлы.",kk,positive,synthetic,1,train-positive-4
+train-positive-4-mixed-0,"Бәріне ұнады, пользоваться удобно.",mixed,positive,synthetic,1,train-positive-4
+train-positive-4-mixed-1,"Үйге алдым. Бәріне ұнады, пользоваться удобно.",mixed,positive,synthetic,1,train-positive-4
+train-positive-4-mixed-2,"Пікір қалдырайын. Бәріне ұнады, пользоваться удобно.",mixed,positive,synthetic,1,train-positive-4
+train-positive-5-ru-0,"Привезли раньше срока, благодарю.",ru,positive,synthetic,1,train-positive-5
+train-positive-5-ru-1,"Заказал для дома. Привезли раньше срока, благодарю.",ru,positive,synthetic,1,train-positive-5
+train-positive-5-ru-2,"Пишу о покупке. Привезли раньше срока, благодарю.",ru,positive,synthetic,1,train-positive-5
+train-positive-5-kk-0,"Мерзімінен ерте жеткізді, рақмет.",kk,positive,synthetic,1,train-positive-5
+train-positive-5-kk-1,"Үйге алдым. Мерзімінен ерте жеткізді, рақмет.",kk,positive,synthetic,1,train-positive-5
+train-positive-5-kk-2,"Пікір қалдырайын. Мерзімінен ерте жеткізді, рақмет.",kk,positive,synthetic,1,train-positive-5
+train-positive-5-mixed-0,"Ерте жеткізді, спасибо за скорость.",mixed,positive,synthetic,1,train-positive-5
+train-positive-5-mixed-1,"Үйге алдым. Ерте жеткізді, спасибо за скорость.",mixed,positive,synthetic,1,train-positive-5
+train-positive-5-mixed-2,"Пікір қалдырайын. Ерте жеткізді, спасибо за скорость.",mixed,positive,synthetic,1,train-positive-5
+train-positive-6-ru-0,"Уже год работает без сбоев, рад покупке.",ru,positive,synthetic,1,train-positive-6
+train-positive-6-ru-1,"Заказал для дома. Уже год работает без сбоев, рад покупке.",ru,positive,synthetic,1,train-positive-6
+train-positive-6-ru-2,"Пишу о покупке. Уже год работает без сбоев, рад покупке.",ru,positive,synthetic,1,train-positive-6
+train-positive-6-kk-0,"Бір жыл мінсіз істеп тұр, қуаныштымын.",kk,positive,synthetic,1,train-positive-6
+train-positive-6-kk-1,"Үйге алдым. Бір жыл мінсіз істеп тұр, қуаныштымын.",kk,positive,synthetic,1,train-positive-6
+train-positive-6-kk-2,"Пікір қалдырайын. Бір жыл мінсіз істеп тұр, қуаныштымын.",kk,positive,synthetic,1,train-positive-6
+train-positive-6-mixed-0,"Бір жыл болды, работает идеально.",mixed,positive,synthetic,1,train-positive-6
+train-positive-6-mixed-1,"Үйге алдым. Бір жыл болды, работает идеально.",mixed,positive,synthetic,1,train-positive-6
+train-positive-6-mixed-2,"Пікір қалдырайын. Бір жыл болды, работает идеально.",mixed,positive,synthetic,1,train-positive-6
+train-positive-7-ru-0,Приятный дизайн и отличные материалы.,ru,positive,synthetic,1,train-positive-7
+train-positive-7-ru-1,Заказал для дома. Приятный дизайн и отличные материалы.,ru,positive,synthetic,1,train-positive-7
+train-positive-7-ru-2,Пишу о покупке. Приятный дизайн и отличные материалы.,ru,positive,synthetic,1,train-positive-7
+train-positive-7-kk-0,"Көрінісі әдемі, материалы керемет.",kk,positive,synthetic,1,train-positive-7
+train-positive-7-kk-1,"Үйге алдым. Көрінісі әдемі, материалы керемет.",kk,positive,synthetic,1,train-positive-7
+train-positive-7-kk-2,"Пікір қалдырайын. Көрінісі әдемі, материалы керемет.",kk,positive,synthetic,1,train-positive-7
+train-positive-7-mixed-0,"Түсі әдемі, материалы отличные.",mixed,positive,synthetic,1,train-positive-7
+train-positive-7-mixed-1,"Үйге алдым. Түсі әдемі, материалы отличные.",mixed,positive,synthetic,1,train-positive-7
+train-positive-7-mixed-2,"Пікір қалдырайын. Түсі әдемі, материалы отличные.",mixed,positive,synthetic,1,train-positive-7
+train-positive-8-ru-0,"Закажу ещё, вещь замечательная.",ru,positive,synthetic,1,train-positive-8
+train-positive-8-ru-1,"Заказал для дома. Закажу ещё, вещь замечательная.",ru,positive,synthetic,1,train-positive-8
+train-positive-8-ru-2,"Пишу о покупке. Закажу ещё, вещь замечательная.",ru,positive,synthetic,1,train-positive-8
+train-positive-8-kk-0,"Тағы аламын, тамаша зат.",kk,positive,synthetic,1,train-positive-8
+train-positive-8-kk-1,"Үйге алдым. Тағы аламын, тамаша зат.",kk,positive,synthetic,1,train-positive-8
+train-positive-8-kk-2,"Пікір қалдырайын. Тағы аламын, тамаша зат.",kk,positive,synthetic,1,train-positive-8
+train-positive-8-mixed-0,"Тағы аламын, отличная вещь.",mixed,positive,synthetic,1,train-positive-8
+train-positive-8-mixed-1,"Үйге алдым. Тағы аламын, отличная вещь.",mixed,positive,synthetic,1,train-positive-8
+train-positive-8-mixed-2,"Пікір қалдырайын. Тағы аламын, отличная вещь.",mixed,positive,synthetic,1,train-positive-8
+train-positive-9-ru-0,"Упаковано надёжно, сервис порадовал.",ru,positive,synthetic,1,train-positive-9
+train-positive-9-ru-1,"Заказал для дома. Упаковано надёжно, сервис порадовал.",ru,positive,synthetic,1,train-positive-9
+train-positive-9-ru-2,"Пишу о покупке. Упаковано надёжно, сервис порадовал.",ru,positive,synthetic,1,train-positive-9
+train-positive-9-kk-0,"Мықтап оралған, қызметіне ризамын.",kk,positive,synthetic,1,train-positive-9
+train-positive-9-kk-1,"Үйге алдым. Мықтап оралған, қызметіне ризамын.",kk,positive,synthetic,1,train-positive-9
+train-positive-9-kk-2,"Пікір қалдырайын. Мықтап оралған, қызметіне ризамын.",kk,positive,synthetic,1,train-positive-9
+train-positive-9-mixed-0,"Жақсы оралған, сервис порадовал.",mixed,positive,synthetic,1,train-positive-9
+train-positive-9-mixed-1,"Үйге алдым. Жақсы оралған, сервис порадовал.",mixed,positive,synthetic,1,train-positive-9
+train-positive-9-mixed-2,"Пікір қалдырайын. Жақсы оралған, сервис порадовал.",mixed,positive,synthetic,1,train-positive-9
+train-other-0-ru-0,Пока не распаковал.,ru,other,synthetic,1,train-other-0
+train-other-0-ru-1,Заказал для дома. Пока не распаковал.,ru,other,synthetic,1,train-other-0
+train-other-0-ru-2,Пишу о покупке. Пока не распаковал.,ru,other,synthetic,1,train-other-0
+train-other-0-kk-0,Әзірге ашпадым.,kk,other,synthetic,1,train-other-0
+train-other-0-kk-1,Үйге алдым. Әзірге ашпадым.,kk,other,synthetic,1,train-other-0
+train-other-0-kk-2,Пікір қалдырайын. Әзірге ашпадым.,kk,other,synthetic,1,train-other-0
+train-other-0-mixed-0,"Әлі ашпадым, проверю позже.",mixed,other,synthetic,1,train-other-0
+train-other-0-mixed-1,"Үйге алдым. Әлі ашпадым, проверю позже.",mixed,other,synthetic,1,train-other-0
+train-other-0-mixed-2,"Пікір қалдырайын. Әлі ашпадым, проверю позже.",mixed,other,synthetic,1,train-other-0
+train-other-1-ru-0,Какой срок гарантии.,ru,other,synthetic,1,train-other-1
+train-other-1-ru-1,Заказал для дома. Какой срок гарантии.,ru,other,synthetic,1,train-other-1
+train-other-1-ru-2,Пишу о покупке. Какой срок гарантии.,ru,other,synthetic,1,train-other-1
+train-other-1-kk-0,Кепілдік мерзімі қанша.,kk,other,synthetic,1,train-other-1
+train-other-1-kk-1,Үйге алдым. Кепілдік мерзімі қанша.,kk,other,synthetic,1,train-other-1
+train-other-1-kk-2,Пікір қалдырайын. Кепілдік мерзімі қанша.,kk,other,synthetic,1,train-other-1
+train-other-1-mixed-0,"Кепілдігі бар ма, сколько месяцев.",mixed,other,synthetic,1,train-other-1
+train-other-1-mixed-1,"Үйге алдым. Кепілдігі бар ма, сколько месяцев.",mixed,other,synthetic,1,train-other-1
+train-other-1-mixed-2,"Пікір қалдырайын. Кепілдігі бар ма, сколько месяцев.",mixed,other,synthetic,1,train-other-1
+train-other-2-ru-0,"Взяла на подарок, сама не проверяла.",ru,other,synthetic,1,train-other-2
+train-other-2-ru-1,"Заказал для дома. Взяла на подарок, сама не проверяла.",ru,other,synthetic,1,train-other-2
+train-other-2-ru-2,"Пишу о покупке. Взяла на подарок, сама не проверяла.",ru,other,synthetic,1,train-other-2
+train-other-2-kk-0,"Сыйлыққа алдым, тексеріп көрмедім.",kk,other,synthetic,1,train-other-2
+train-other-2-kk-1,"Үйге алдым. Сыйлыққа алдым, тексеріп көрмедім.",kk,other,synthetic,1,train-other-2
+train-other-2-kk-2,"Пікір қалдырайын. Сыйлыққа алдым, тексеріп көрмедім.",kk,other,synthetic,1,train-other-2
+train-other-2-mixed-0,"Сыйлыққа алдым, пока не пробовала.",mixed,other,synthetic,1,train-other-2
+train-other-2-mixed-1,"Үйге алдым. Сыйлыққа алдым, пока не пробовала.",mixed,other,synthetic,1,train-other-2
+train-other-2-mixed-2,"Пікір қалдырайын. Сыйлыққа алдым, пока не пробовала.",mixed,other,synthetic,1,train-other-2
+train-other-3-ru-0,Размер написан на коробке.,ru,other,synthetic,1,train-other-3
+train-other-3-ru-1,Заказал для дома. Размер написан на коробке.,ru,other,synthetic,1,train-other-3
+train-other-3-ru-2,Пишу о покупке. Размер написан на коробке.,ru,other,synthetic,1,train-other-3
+train-other-3-kk-0,Өлшемі қорапта жазылған.,kk,other,synthetic,1,train-other-3
+train-other-3-kk-1,Үйге алдым. Өлшемі қорапта жазылған.,kk,other,synthetic,1,train-other-3
+train-other-3-kk-2,Пікір қалдырайын. Өлшемі қорапта жазылған.,kk,other,synthetic,1,train-other-3
+train-other-3-mixed-0,"Қорабын қараңыз, там указан размер.",mixed,other,synthetic,1,train-other-3
+train-other-3-mixed-1,"Үйге алдым. Қорабын қараңыз, там указан размер.",mixed,other,synthetic,1,train-other-3
+train-other-3-mixed-2,"Пікір қалдырайын. Қорабын қараңыз, там указан размер.",mixed,other,synthetic,1,train-other-3
+train-other-4-ru-0,Есть ли инструкция в электронном виде.,ru,other,synthetic,1,train-other-4
+train-other-4-ru-1,Заказал для дома. Есть ли инструкция в электронном виде.,ru,other,synthetic,1,train-other-4
+train-other-4-ru-2,Пишу о покупке. Есть ли инструкция в электронном виде.,ru,other,synthetic,1,train-other-4
+train-other-4-kk-0,Нұсқаулықтың электронды түрі бар ма.,kk,other,synthetic,1,train-other-4
+train-other-4-kk-1,Үйге алдым. Нұсқаулықтың электронды түрі бар ма.,kk,other,synthetic,1,train-other-4
+train-other-4-kk-2,Пікір қалдырайын. Нұсқаулықтың электронды түрі бар ма.,kk,other,synthetic,1,train-other-4
+train-other-4-mixed-0,"Нұсқаулық керек, где скачать.",mixed,other,synthetic,1,train-other-4
+train-other-4-mixed-1,"Үйге алдым. Нұсқаулық керек, где скачать.",mixed,other,synthetic,1,train-other-4
+train-other-4-mixed-2,"Пікір қалдырайын. Нұсқаулық керек, где скачать.",mixed,other,synthetic,1,train-other-4
+train-other-5-ru-0,В продаже видел два варианта.,ru,other,synthetic,1,train-other-5
+train-other-5-ru-1,Заказал для дома. В продаже видел два варианта.,ru,other,synthetic,1,train-other-5
+train-other-5-ru-2,Пишу о покупке. В продаже видел два варианта.,ru,other,synthetic,1,train-other-5
+train-other-5-kk-0,Сатылымда екі түрін көрдім.,kk,other,synthetic,1,train-other-5
+train-other-5-kk-1,Үйге алдым. Сатылымда екі түрін көрдім.,kk,other,synthetic,1,train-other-5
+train-other-5-kk-2,Пікір қалдырайын. Сатылымда екі түрін көрдім.,kk,other,synthetic,1,train-other-5
+train-other-5-mixed-0,"Екі түрі бар, видел в магазине.",mixed,other,synthetic,1,train-other-5
+train-other-5-mixed-1,"Үйге алдым. Екі түрі бар, видел в магазине.",mixed,other,synthetic,1,train-other-5
+train-other-5-mixed-2,"Пікір қалдырайын. Екі түрі бар, видел в магазине.",mixed,other,synthetic,1,train-other-5
+train-other-6-ru-0,Пользуюсь со вчерашнего дня.,ru,other,synthetic,1,train-other-6
+train-other-6-ru-1,Заказал для дома. Пользуюсь со вчерашнего дня.,ru,other,synthetic,1,train-other-6
+train-other-6-ru-2,Пишу о покупке. Пользуюсь со вчерашнего дня.,ru,other,synthetic,1,train-other-6
+train-other-6-kk-0,Кешеден бері қолданып жүрмін.,kk,other,synthetic,1,train-other-6
+train-other-6-kk-1,Үйге алдым. Кешеден бері қолданып жүрмін.,kk,other,synthetic,1,train-other-6
+train-other-6-kk-2,Пікір қалдырайын. Кешеден бері қолданып жүрмін.,kk,other,synthetic,1,train-other-6
+train-other-6-mixed-0,"Кеше алдым, пользуюсь первый день.",mixed,other,synthetic,1,train-other-6
+train-other-6-mixed-1,"Үйге алдым. Кеше алдым, пользуюсь первый день.",mixed,other,synthetic,1,train-other-6
+train-other-6-mixed-2,"Пікір қалдырайын. Кеше алдым, пользуюсь первый день.",mixed,other,synthetic,1,train-other-6
+train-other-7-ru-0,Оценивать пока рано.,ru,other,synthetic,1,train-other-7
+train-other-7-ru-1,Заказал для дома. Оценивать пока рано.,ru,other,synthetic,1,train-other-7
+train-other-7-ru-2,Пишу о покупке. Оценивать пока рано.,ru,other,synthetic,1,train-other-7
+train-other-7-kk-0,Бағалауға әлі ерте.,kk,other,synthetic,1,train-other-7
+train-other-7-kk-1,Үйге алдым. Бағалауға әлі ерте.,kk,other,synthetic,1,train-other-7
+train-other-7-kk-2,Пікір қалдырайын. Бағалауға әлі ерте.,kk,other,synthetic,1,train-other-7
+train-other-7-mixed-0,"Әлі ерте, пока без оценки.",mixed,other,synthetic,1,train-other-7
+train-other-7-mixed-1,"Үйге алдым. Әлі ерте, пока без оценки.",mixed,other,synthetic,1,train-other-7
+train-other-7-mixed-2,"Пікір қалдырайын. Әлі ерте, пока без оценки.",mixed,other,synthetic,1,train-other-7
+train-other-8-ru-0,Сколько стоит отдельно запасная часть.,ru,other,synthetic,1,train-other-8
+train-other-8-ru-1,Заказал для дома. Сколько стоит отдельно запасная часть.,ru,other,synthetic,1,train-other-8
+train-other-8-ru-2,Пишу о покупке. Сколько стоит отдельно запасная часть.,ru,other,synthetic,1,train-other-8
+train-other-8-kk-0,Қосалқы бөлшегі бөлек қанша тұрады.,kk,other,synthetic,1,train-other-8
+train-other-8-kk-1,Үйге алдым. Қосалқы бөлшегі бөлек қанша тұрады.,kk,other,synthetic,1,train-other-8
+train-other-8-kk-2,Пікір қалдырайын. Қосалқы бөлшегі бөлек қанша тұрады.,kk,other,synthetic,1,train-other-8
+train-other-8-mixed-0,"Бөлек сатыла ма, какая цена.",mixed,other,synthetic,1,train-other-8
+train-other-8-mixed-1,"Үйге алдым. Бөлек сатыла ма, какая цена.",mixed,other,synthetic,1,train-other-8
+train-other-8-mixed-2,"Пікір қалдырайын. Бөлек сатыла ма, какая цена.",mixed,other,synthetic,1,train-other-8
+train-other-9-ru-0,Внутри лежит памятка на двух языках.,ru,other,synthetic,1,train-other-9
+train-other-9-ru-1,Заказал для дома. Внутри лежит памятка на двух языках.,ru,other,synthetic,1,train-other-9
+train-other-9-ru-2,Пишу о покупке. Внутри лежит памятка на двух языках.,ru,other,synthetic,1,train-other-9
+train-other-9-kk-0,Ішінде екі тілде жазылған қағаз бар.,kk,other,synthetic,1,train-other-9
+train-other-9-kk-1,Үйге алдым. Ішінде екі тілде жазылған қағаз бар.,kk,other,synthetic,1,train-other-9
+train-other-9-kk-2,Пікір қалдырайын. Ішінде екі тілде жазылған қағаз бар.,kk,other,synthetic,1,train-other-9
+train-other-9-mixed-0,"Қағазы бар екен, текст на двух языках.",mixed,other,synthetic,1,train-other-9
+train-other-9-mixed-1,"Үйге алдым. Қағазы бар екен, текст на двух языках.",mixed,other,synthetic,1,train-other-9
+train-other-9-mixed-2,"Пікір қалдырайын. Қағазы бар екен, текст на двух языках.",mixed,other,synthetic,1,train-other-9

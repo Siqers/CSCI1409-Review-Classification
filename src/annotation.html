@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разметка отзывов · Technodom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#172e3b;font:16px/1.45 system-ui}main{max-width:880px;margin:26px auto;padding:0 16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:20px 0 8px}progress{width:100%;accent-color:#007662;height:11px;margin:10px 0}article{background:white;border:1px solid #dae1e5;border-radius:18px;padding:clamp(14px,3vw,26px)}small,aside{color:#49626d;font-size:14px}blockquote{margin:17px 0;font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere}button,select,.file{cursor:pointer;background:white;border:1px solid #c7d3d9;padding:10px 13px;border-radius:10px;color:inherit;font:inherit}button:hover,.file:hover{border-color:#007662}button[aria-pressed=true]{background:#e0f6ef;border-color:#007662;box-shadow:inset 0 0 0 1px #007662;color:#004b3b}button:disabled{opacity:.45;cursor:default}.main{background:#006b58;color:white;border-color:#006b58;font-weight:600}.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.grid button{text-align:left;font-weight:600}.grid small{display:block;font-weight:400;margin-top:4px}nav{margin-top:20px}aside{margin:14px 0}#status{color:#006b58}#warning{color:#ae3419}details{margin-top:12px}summary{cursor:pointer}#lang button{flex:1}footer{margin:16px 0;font-size:14px}
+</style>
+<main><header><h1>Разметка отзывов</h1><b id="count"></b></header><progress id="bar"></progress>
+<article><div class="row"><select aria-label="Перейти к отзыву" id="jump"></select><small id="status" role="status"></small></div>
+<blockquote id="review"></blockquote>
+<h2>1. На каком языке написан отзыв?</h2><div id="lang" class="row"></div>
+<small>Смешанный — есть содержательные фразы на обоих языках. Отдельное заимствование или бренд язык не меняет. Учитывайте речь даже при опечатках.</small>
+<h2>2. Что главное в отзыве?</h2>
+<div id="cats" class="grid"></div>
+<details><summary>Как выбрать в спорном случае</summary>
+Оценивайте текущий заказ. Конкретная жалоба важнее похвалы. При нескольких жалобах берите первую подходящую категорию по порядку номеров. Похвала доставке без жалоб — положительный отзыв. Нейтральный факт без оценки — другое.</details>
+<nav><button id="prev">← Назад</button><button id="skip">Пропустить</button><button id="next" class="main">Далее ↵</button></nav></article>
+<div id="warning" role="alert"></div>
+<aside>Ответы сохраняются в этом браузере. Для перерыва скачайте копию. В конце сохраните CSV и положите его в папку проекта.</aside>
+<footer class="row"><button id="backup">Скачать копию</button><label class="file">Загрузить копию<input hidden id="restore" type="file" accept=".json"></label><button class="main" id="export" disabled>Скачать итоговый CSV</button></footer>
+</main><script>
+const {rows,labels,languages,fields}=DATA_HERE, key="KEY_HERE", $=id=>document.getElementById(id);
+let answers={}, i=0;
+function valid(a){
+ return a && typeof a==="object" && !Array.isArray(a) && Object.entries(a).every(([id,v])=>
+ rows.some(r=>r.id===id)&&v&&Object.keys(v).every(k=>["language","label"].includes(k))&&
+ (!("language" in v)||Object.hasOwn(languages,v.language))&&(!("label" in v)||Object.hasOwn(labels,v.label)));
+}
+try{const a=JSON.parse(localStorage.getItem(key)||"{}");if(!valid(a))throw Error();answers=a}
+catch{$("warning").textContent="Не удалось прочитать автосохранение. Используйте копию."}
+function complete(r){return Boolean(answers[r.id]?.language && answers[r.id]?.label)}
+function unfinished(start){
+ for(let j=0;j<rows.length;j++){let index=(j+start)%rows.length;if(!complete(rows[index]))return index}
+ return -1
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(answers));$("warning").textContent=""}
+ catch{$("warning").textContent="Браузер запретил сохранение. Скачайте копию перед закрытием."}
+ render()
+}
+function choices(box,options,field,keys){
+ $(box).replaceChildren();
+ Object.entries(options).forEach(([value,title],n)=>{
+ let b=document.createElement("button");b.textContent=keys[n]+" · "+(Array.isArray(title)?title[0]:title);
+ if(Array.isArray(title)){let s=document.createElement("small");s.textContent=title[1];b.append(s)}
+ b.setAttribute("aria-pressed",String(answers[rows[i].id]?.[field]===value));
+ b.onclick=()=>{(answers[rows[i].id]??={})[field]=value;save()};$(box).append(b)
+ })
+}
+function render(){
+ const n=rows.filter(complete).length;
+ $("count").textContent=n+" из "+rows.length+" готово";$("bar").max=rows.length;$("bar").value=n;
+ $("jump").replaceChildren(...rows.map((r,j)=>new Option((complete(r)?"✓ ":"")+(j+1)+" · "+r.id,j)));
+ $("jump").value=i;$("review").textContent=rows[i].text;
+ choices("lang",languages,"language","QWE");choices("cats",labels,"label","123456");
+ $("prev").disabled=i===0;$("next").disabled=!complete(rows[i]);$("export").disabled=n!==rows.length;
+ $("next").textContent=n===rows.length?"Скачать CSV":"Далее ↵";
+ $("status").textContent=n===rows.length?"Всё готово. Скачайте CSV.":complete(rows[i])?"Оба ответа выбраны":"Выберите язык и категорию"
+}
+$("jump").onchange=e=>{i=Number(e.target.value);render()};
+$("prev").onclick=()=>{if(i>0)i--;render()};
+$("skip").onclick=()=>{i=(i+1)%rows.length;render()};
+$("next").onclick=()=>{const j=unfinished(i+1);if(j<0)return $("export").click();i=j;render()};
+function download(name,data){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$("backup").onclick=()=>download("progress.json",JSON.stringify({key,answers}));
+$("restore").onchange=async e=>{
+ try{const a=JSON.parse(await e.target.files[0].text());if(a.key!==key||!valid(a.answers))throw Error();
+ if(confirm("Заменить текущие ответы ответами из копии?")){answers=a.answers;i=Math.max(0,unfinished(0));save()}}
+ catch{alert("Нужна копия JSON для этого набора.")}e.target.value=""
+};
+$("export").onclick=()=>{
+ if(!rows.every(complete))return;
+ const quote=s=>'"'+s.replaceAll('"','""')+'"';
+ download("Technodom_100_labeled.csv","\ufeff"+[fields,...rows.map(r=>fields.map(f=>({...r,...answers[r.id]})[f]))].map(r=>r.map(quote).join(",")).join("\r\n")+"\r\n")
+};
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==="SELECT")return;
+ const l=["KeyQ","KeyW","KeyE"].indexOf(e.code);
+ if(l>=0)$("lang").children[l].click();
+ if(/^[1-6]$/.test(e.key))$("cats").children[Number(e.key)-1]?.click();
+ if(e.key==="Enter"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="SUMMARY"){e.preventDefault();$("next").click()}
+});
+i=Math.max(0,unfinished(0));render()
+</script></html>

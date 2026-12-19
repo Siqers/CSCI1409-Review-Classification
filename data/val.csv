@@ -1,0 +1,46 @@
+id,text,language,label,source,synthetic,group
+val-wrong_item-0-ru-0,"Оттенок отличается от заказанного, вместо зелёного чёрный.",ru,wrong_item,synthetic,1,val-wrong_item-0
+val-wrong_item-0-kk-0,Жасылдың орнына қарасын әкелді.,kk,wrong_item,synthetic,1,val-wrong_item-0
+val-wrong_item-0-mixed-0,"Жасылға тапсырыс бердім, привезли чёрный.",mixed,wrong_item,synthetic,1,val-wrong_item-0
+val-wrong_item-1-ru-0,"В заказе три предмета, не доложили один.",ru,wrong_item,synthetic,1,val-wrong_item-1
+val-wrong_item-1-kk-0,Үш заттың біреуін салмапты.,kk,wrong_item,synthetic,1,val-wrong_item-1
+val-wrong_item-1-mixed-0,"Үшеуін алдым, одного не хватает.",mixed,wrong_item,synthetic,1,val-wrong_item-1
+val-wrong_item-2-ru-0,"Это вообще не то, что выбирал в каталоге.",ru,wrong_item,synthetic,1,val-wrong_item-2
+val-wrong_item-2-kk-0,Каталогта таңдаған затым басқа еді.,kk,wrong_item,synthetic,1,val-wrong_item-2
+val-wrong_item-2-mixed-0,"Таңдағаным басқа, прислали не то.",mixed,wrong_item,synthetic,1,val-wrong_item-2
+val-quality-0-ru-0,"Разочарован, через два дня всё сломалось.",ru,quality,synthetic,1,val-quality-0
+val-quality-0-kk-0,"Көңілім қалды, екі күнде сынып қалды.",kk,quality,synthetic,1,val-quality-0
+val-quality-0-mixed-0,"Екі күнде бұзылды, очень разочарован.",mixed,quality,synthetic,1,val-quality-0
+val-quality-1-ru-0,"Сборка ужасная, крышка не держится.",ru,quality,synthetic,1,val-quality-1
+val-quality-1-kk-0,"Сапасы өте төмен, қақпағы тұрмайды.",kk,quality,synthetic,1,val-quality-1
+val-quality-1-mixed-0,"Сапасы нашар екен, крышка отпадает.",mixed,quality,synthetic,1,val-quality-1
+val-quality-2-ru-0,"Поначалу всё было нормально, теперь перегревается.",ru,quality,synthetic,1,val-quality-2
+val-quality-2-kk-0,"Басында дұрыс еді, қазір қатты қызады.",kk,quality,synthetic,1,val-quality-2
+val-quality-2-mixed-0,"Алғашында дұрыс еді, теперь перегрев.",mixed,quality,synthetic,1,val-quality-2
+val-delivery-0-ru-0,"Везли целую вечность, срок нарушен.",ru,delivery,synthetic,1,val-delivery-0
+val-delivery-0-kk-0,"Ұзақ күттім, уақытынан кеш әкелді.",kk,delivery,synthetic,1,val-delivery-0
+val-delivery-0-mixed-0,"Көп күттім, нарушили срок доставки.",mixed,delivery,synthetic,1,val-delivery-0
+val-delivery-1-ru-0,"Вещь понравилась, но курьер хамил.",ru,delivery,synthetic,1,val-delivery-1
+val-delivery-1-kk-0,"Зат ұнады, жеткізуші дөрекі болды.",kk,delivery,synthetic,1,val-delivery-1
+val-delivery-1-mixed-0,"Тауар ұнады, но курьер грубый.",mixed,delivery,synthetic,1,val-delivery-1
+val-delivery-2-ru-0,При выдаче потеряли посылку.,ru,delivery,synthetic,1,val-delivery-2
+val-delivery-2-kk-0,Беру орнында тапсырысымды жоғалтып алды.,kk,delivery,synthetic,1,val-delivery-2
+val-delivery-2-mixed-0,"Тапсырысым жоқ, потеряли при выдаче.",mixed,delivery,synthetic,1,val-delivery-2
+val-positive-0-ru-0,"Пользуюсь с удовольствием, всем советую.",ru,positive,synthetic,1,val-positive-0
+val-positive-0-kk-0,"Риза болып жүрмін, бәріне кеңес беремін.",kk,positive,synthetic,1,val-positive-0
+val-positive-0-mixed-0,"Өзіме ұнайды, всем советую.",mixed,positive,synthetic,1,val-positive-0
+val-positive-1-ru-0,"Понятное меню, сразу нашёл нужные настройки.",ru,positive,synthetic,1,val-positive-1
+val-positive-1-kk-0,"Мәзірі түсінікті, керекті баптауларды бірден таптым.",kk,positive,synthetic,1,val-positive-1
+val-positive-1-mixed-0,"Мәзірі түсінікті, настройки нашёл сразу.",mixed,positive,synthetic,1,val-positive-1
+val-positive-2-ru-0,"Просто восторг, качество на высоте.",ru,positive,synthetic,1,val-positive-2
+val-positive-2-kk-0,"Керемет жасалған, сапасына қуандым.",kk,positive,synthetic,1,val-positive-2
+val-positive-2-mixed-0,"Керемет екен, качество на высоте.",mixed,positive,synthetic,1,val-positive-2
+val-other-0-ru-0,Опробую в выходные.,ru,other,synthetic,1,val-other-0
+val-other-0-kk-0,Демалыста сынап көремін.,kk,other,synthetic,1,val-other-0
+val-other-0-mixed-0,"Демалыста көремін, пока лежит.",mixed,other,synthetic,1,val-other-0
+val-other-1-ru-0,Подскажите вес с коробкой.,ru,other,synthetic,1,val-other-1
+val-other-1-kk-0,Қорабымен бірге салмағы қанша.,kk,other,synthetic,1,val-other-1
+val-other-1-mixed-0,"Салмағы қанша, вместе с коробкой.",mixed,other,synthetic,1,val-other-1
+val-other-2-ru-0,Заказывали для работы в офисе.,ru,other,synthetic,1,val-other-2
+val-other-2-kk-0,Кеңседе қолдануға алдық.,kk,other,synthetic,1,val-other-2
+val-other-2-mixed-0,"Кеңсеге алдық, для работы.",mixed,other,synthetic,1,val-other-2
