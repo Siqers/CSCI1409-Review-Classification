@@ -51,6 +51,8 @@ def audit(rows, labeled):
             raise ValueError("Проверьте персональные данные " + row["id"])
     if labeled and not {"ru", "kk"} <= {r["language"] for r in rows}:
         raise ValueError("Нужны и русский, и казахский языки")
+    if labeled and {r["label"] for r in rows} != set(LABELS):
+        raise ValueError("В тесте нужны все четыре категории")
     print("Строк", len(rows), "страниц", len({r["source"] for r in rows}))
     if labeled:
         for field in ["language", "label"]:

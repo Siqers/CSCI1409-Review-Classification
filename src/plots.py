@@ -5,7 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
-from .metrics import CLASSES, MAIN, SEEDS, RUNS
+from .metrics import CLASSES, LENGTH_VARIANT, MAIN, SEEDS, RUNS
 from .schema import read_csv
 from .evaluate import RESULTS, FINAL
 
@@ -13,15 +13,18 @@ from .evaluate import RESULTS, FINAL
 def plot_loss(folder):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
     for ax, model in zip(axes, MAIN):
-        for i, seed in enumerate(SEEDS):
-            history = read_csv(folder / f"{model}_{seed}_loss.csv")
+        series = [(f"{model}_{seed}", str(seed)) for seed in SEEDS]
+        if model == "distilbert":
+            series.append((f"{LENGTH_VARIANT}_{SEEDS[0]}", f"{SEEDS[0]}, 64 токена"))
+        for i, (name, label) in enumerate(series):
+            history = read_csv(folder / f"{name}_loss.csv")
             for key, style in [("train", "-"), ("val", "--")]:
                 ax.plot(
                     [int(r["epoch"]) for r in history],
                     [float(r[key + "_loss"]) for r in history],
                     style,
-                    color=["#007870", "#164375", "#c24b22"][i],
-                    label=f"{key} {seed}",
+                    color=["#007870", "#164375", "#c24b22", "#79458a"][i],
+                    label=f"{key} {label}",
                 )
         ax.set(xlabel="Эпоха", ylabel="Перекрёстная энтропия", title=model.upper())
         ax.grid(alpha=0.2)

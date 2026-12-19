@@ -27,6 +27,6 @@ assert.equal(el("review").textContent,"Two");
 el("lang").children[1].click();
 el("cats").children[0].click();
 el("export").click();
-assert.ok(app.result.includes('"S1","Example, one","kk","delivery"'));
+assert.ok(app.result.includes('"S1","Example, one","kk","delivery_service"'));
 assert.ok(app.result.includes('"S2","Two","ru","wrong_item"'));
 console.log("OK · выбор, автосохранение, возврат, выгрузка CSV")

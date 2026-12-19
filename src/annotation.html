@@ -11,7 +11,7 @@
 <h2>2. Что главное в отзыве?</h2>
 <div id="cats" class="grid"></div>
 <details><summary>Как выбрать в спорном случае</summary>
-Оценивайте текущий заказ. Конкретная жалоба важнее похвалы. При нескольких жалобах берите первую подходящую категорию по порядку номеров. Похвала доставке без жалоб — положительный отзыв. Нейтральный факт без оценки — другое.</details>
+Оценивайте текущий заказ. Конкретная жалоба важнее похвалы. При нескольких жалобах берите первую подходящую категорию по порядку номеров. Если главная тема — доставка или сервис, выбирайте эту категорию и для похвалы. Общую оценку товара, вопрос или комментарий о цене относите к общему отзыву.</details>
 <nav><button id="prev">← Назад</button><button id="skip">Пропустить</button><button id="next" class="main">Далее ↵</button></nav></article>
 <div id="warning" role="alert"></div>
 <aside>Ответы сохраняются в этом браузере. Для перерыва скачайте копию. В конце сохраните CSV и положите его в папку проекта.</aside>
@@ -50,7 +50,7 @@ function render(){
  $("count").textContent=n+" из "+rows.length+" готово";$("bar").max=rows.length;$("bar").value=n;
  $("jump").replaceChildren(...rows.map((r,j)=>new Option((complete(r)?"✓ ":"")+(j+1)+" · "+r.id,j)));
  $("jump").value=i;$("review").textContent=rows[i].text;
- choices("lang",languages,"language","QWE");choices("cats",labels,"label","123456");
+ choices("lang",languages,"language","QWE");choices("cats",labels,"label","1234");
  $("prev").disabled=i===0;$("next").disabled=!complete(rows[i]);$("export").disabled=n!==rows.length;
  $("next").textContent=n===rows.length?"Скачать CSV":"Далее ↵";
  $("status").textContent=n===rows.length?"Всё готово. Скачайте CSV.":complete(rows[i])?"Оба ответа выбраны":"Выберите язык и категорию"
@@ -77,7 +77,7 @@ document.addEventListener("keydown",e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==="SELECT")return;
  const l=["KeyQ","KeyW","KeyE"].indexOf(e.code);
  if(l>=0)$("lang").children[l].click();
- if(/^[1-6]$/.test(e.key))$("cats").children[Number(e.key)-1]?.click();
+ if(/^[1-4]$/.test(e.key))$("cats").children[Number(e.key)-1]?.click();
  if(e.key==="Enter"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="SUMMARY"){e.preventDefault();$("next").click()}
 });
 i=Math.max(0,unfinished(0));render()

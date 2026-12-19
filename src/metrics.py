@@ -3,9 +3,11 @@
 from .schema import LABELS, LANGUAGES
 
 CLASSES = list(LABELS)
-SEEDS = (42, 123, 2025)
+SEEDS = (42, 43, 44)
 MAIN = ("lstm", "distilbert")
-RUNS = [(model, seed) for model in MAIN for seed in SEEDS] + [("frozen", SEEDS[0])]
+LENGTH_VARIANT = "distilbert_len64"
+MAX_LENGTHS = {"lstm": 128, "distilbert": 128, LENGTH_VARIANT: 64}
+RUNS = [(model, seed) for model in MAIN for seed in SEEDS] + [(LENGTH_VARIANT, SEEDS[0])]
 
 
 def scores(actual, predicted):

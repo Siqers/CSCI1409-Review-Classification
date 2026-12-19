@@ -27,7 +27,7 @@ class Core(unittest.TestCase):
         result = scores([a, a, b], [a, b, b])
         self.assertAlmostEqual(result["accuracy"], 2 / 3)
         self.assertEqual(result["matrix"][0][1], 1)
-        self.assertAlmostEqual(result["macro_f1"], (2 / 3 + 2 / 3) / 5)
+        self.assertAlmostEqual(result["macro_f1"], (2 / 3 + 2 / 3) / len(CLASSES))
         self.assertEqual(scores(CLASSES, CLASSES)["macro_f1"], 1)
         with self.assertRaises(ValueError):
             scores([a], [])
@@ -35,7 +35,7 @@ class Core(unittest.TestCase):
     def test_small_groups(self):
         group = by_language(
             [
-                dict(language=lang, label="positive", prediction="positive")
+                dict(language=lang, label="product_feedback", prediction="product_feedback")
                 for lang in ["kk"] * 19 + ["ru"] * 20
             ]
         )
@@ -47,7 +47,7 @@ class Core(unittest.TestCase):
         self.assertEqual(summary[0]["macro_f1_sd"], 0)
 
     def test_ids(self):
-        row = dict(id="1", language="ru", label="positive", prediction="positive", confidence=".25")
+        row = dict(id="1", language="ru", label="product_feedback", prediction="product_feedback", confidence=".25")
         with self.assertRaises(ValueError):
             checked_predictions([row], [{**row, "id": "2"}])
 
@@ -95,7 +95,7 @@ class Core(unittest.TestCase):
             write_csv(
                 filled,
                 [
-                    dict(r, language="ru" if i % 2 else "kk", label="other")
+                    dict(r, language="ru" if i % 2 else "kk", label=CLASSES[i % len(CLASSES)])
                     for i, r in enumerate(synthetic_rows)
                 ],
             )

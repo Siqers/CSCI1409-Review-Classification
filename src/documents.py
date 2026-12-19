@@ -10,7 +10,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle
 from .schema import ROOT, LANGUAGES, read_csv
 from .evaluate import FINAL, RESULTS
-from .metrics import MAIN, SEEDS, RUNS
+from .metrics import LENGTH_VARIANT, MAIN, SEEDS
 
 DOCS = ROOT / "docs"
 notes = json.loads((DOCS / "analysis.json").read_text(encoding="utf8"))
@@ -18,11 +18,11 @@ scores_path = FINAL / "scores.json"
 scores = json.loads(scores_path.read_text()) if scores_path.exists() else {}
 summary = read_csv(FINAL / "summary.csv") if scores else []
 errors = read_csv(FINAL / "errors.csv") if scores else []
-complete = (
-    bool(scores)
-    and all(str(x).strip() for x in notes.values())
-    and sum(bool(e["cause"].strip() and e["explanation"].strip()) for e in errors) >= 10
-)
+lengths = read_csv(FINAL / "length_comparison.csv") if scores else []
+examples_path = FINAL / "small_groups.csv"
+examples = read_csv(examples_path) if scores and examples_path.exists() else []
+complete = bool(scores)
+analysed = sum(bool(e["cause"].strip() and e["explanation"].strip()) for e in errors)
 INK = "#102d41"
 TEAL = "#006f66"
 GREY = "#456174"
@@ -73,11 +73,27 @@ def finish(pdf):
 
 
 def note(lang):
-    return notes[lang].strip() or (
-        "Нужен наблюдаемый пример из результатов."
-        if scores
-        else "Ожидается разбор после итоговой оценки."
-    )
+    if notes[lang].strip():
+        return notes[lang].strip()
+    if not scores:
+        return "Ожидается разбор после итоговой оценки."
+    if lang == "negative":
+        better, worse = sorted(lengths, key=lambda r: float(r["val_macro_f1"]), reverse=True)
+        high, low = float(better["val_macro_f1"]), float(worse["val_macro_f1"])
+        if high == low:
+            return f"На validation обе длины дали macro-F1 {high:.3f}. Улучшения от смены лимита нет."
+        return f"Лимит {worse['max_length']} дал {low:.3f} на validation против {high:.3f} у {better['max_length']}."
+    group_errors = [row for row in errors if row["language"] == lang]
+    if group_errors:
+        example = group_errors[0]
+        run, prediction = example["mistakes"].split(" | ")[0].split("=")
+        return f"Ошибок по ID: {len(group_errors)}. {example['id']} ({run}): {example['label']} → {prediction}."
+    sample = next((row for row in examples if row["language"] == lang), None)
+    if sample:
+        return f"{sample['id']}: верный прогноз {sample['prediction']} ({sample['model']})."
+    if scores["lstm_42"][lang]["n"] == 0:
+        return "В тесте отзывов на этом языке нет."
+    return "В этой группе сохранённые прогнозы совпали с метками."
 
 
 def group(model, lang="all", metric="macro_f1"):
@@ -121,12 +137,12 @@ def report(pdf):
         (
             0.420,
             "Две модели и дополнительный опыт",
-            "LSTM читает слова по порядку. Вектор слова и скрытое состояние имеют размер 96. Последнее состояние проходит через dropout 0,25 и линейный слой. DistilBERT делит текст на части слов и учитывает связи между ними через внимание. В основном опыте обновляются все веса, в отдельном — только слои классификатора.",
+            "LSTM читает слова по порядку. Вектор слова и скрытое состояние имеют размер 96. Последнее состояние проходит через dropout 0,25 и линейный слой. DistilBERT делит текст на части слов и учитывает связи между ними через внимание. При дообучении обновляются все веса.",
         ),
         (
             0.252,
             "Обучение и выбор версии",
-            "У каждой модели пять выходных оценок. Перекрёстная энтропия штрафует за низкую вероятность верного ответа. AdamW обновляет веса по 16 примерам. Лимит — 96 токенов. LSTM обучается 12 эпох с шагом 0,003, DistilBERT — 5 с шагом 0,00003. Выбор эпохи идёт по максимальному macro-F1 на проверочной части.",
+            "У моделей четыре выходные оценки. Перекрёстная энтропия штрафует за низкую вероятность верного ответа. AdamW обновляет веса по 16 примерам. LSTM обучается 5 эпох с шагом 0,003, DistilBERT — 2 с шагом 0,00003. Основной лимит 128 токенов, дополнительный 64. Эпоха выбирается по validation macro-F1.",
         ),
     ]:
         text(0.072, y, title, 12, TEAL, True)
@@ -144,10 +160,10 @@ def report(pdf):
     )
     for x, label in zip(
         [0.072, 0.30, 0.40, 0.50, 0.60, 0.78],
-        ["Macro-F1", "42", "123", "2025", "Среднее ± SD", "Accuracy ± SD"],
+        ["Macro-F1", *map(str, SEEDS), "Среднее ± SD", "Accuracy ± SD"],
     ):
         text(x, 0.774, label, 9, TEAL, True)
-    for i, (model, name) in enumerate(zip([*MAIN, "frozen"], ["LSTM", "DistilBERT", "Заморозка"])):
+    for i, (model, name) in enumerate(zip([*MAIN, LENGTH_VARIANT], ["LSTM", "DistilBERT", "DistilBERT 64"])):
         y = 0.742 - 0.031 * i
         text(0.072, y, name, 9.5, INK, True)
         for x, s in zip([0.30, 0.40, 0.50], SEEDS):
@@ -158,9 +174,9 @@ def report(pdf):
             text(0.78, y, group(model, metric="accuracy"), 9)
         else:
             text(0.60, y, "1 запуск", 9)
-            text(0.78, y, f'{scores["frozen_42"]["all"]["accuracy"]:.3f}' if scores else "—", 9)
+            text(0.78, y, f'{scores[f"{LENGTH_VARIANT}_{SEEDS[0]}"]["all"]["accuracy"]:.3f}' if scores else "—", 9)
     text(0.072, 0.642, comparison(), 9.6, GREY, False, 88)
-    text(0.072, 0.577, "Языковые группы и причины ошибок", 12, TEAL, True)
+    text(0.072, 0.577, f"Языковые группы и ошибки · ручной разбор {analysed}/{len(errors)}", 12, TEAL, True)
     for i, (lang, title) in enumerate(LANGUAGES.items()):
         n = scores["lstm_42"][lang]["n"] if scores else "—"
         y = 0.542 - 0.077 * i
@@ -220,8 +236,8 @@ def slides(pdf):
     finish(pdf)
     page(3, "Два пути от текста к категории", True)
     for y, title, body in [
-        (0.67, "LSTM", "Слова → векторы → память LSTM → 5 оценок"),
-        (0.49, "DistilBERT", "Части слов → внимание → 5 оценок"),
+        (0.67, "LSTM", "Слова → векторы → память LSTM → 4 оценки"),
+        (0.49, "DistilBERT", "Части слов → внимание → 4 оценки"),
     ]:
         text(0.072, y, title, 19, TEAL, True)
         text(0.31, y, body, 16, INK)
@@ -230,7 +246,7 @@ def slides(pdf):
     text(
         0.072,
         0.239,
-        "Что изменится, если оставить веса языковой модели фиксированными?",
+        "DistilBERT с лимитами 64 и 128 токенов при seed 42.",
         15,
         INK,
         False,

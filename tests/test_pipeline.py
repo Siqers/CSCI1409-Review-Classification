@@ -19,13 +19,14 @@ class Pipeline(unittest.TestCase):
             final = root / "final"
             test = root / "fixture.csv"
             items = [
-                dict(id=f"mock{i}", text=f"sample {i}", language=lang, label=CLASSES[i % 5])
+                dict(id=f"mock{i}", text=f"sample {i}", language=lang, label=CLASSES[i % len(CLASSES)])
                 for i, lang in enumerate(["ru"] * 20 + ["kk"] * 20 + ["mixed"] * 2)
             ]
             write_csv(test, items)
             for model, seed in RUNS:
                 name = f"{model}_{seed}"
-                info = dict(test={"sha256": data.digest(test)}, classes=CLASSES)
+                info = dict(test={"sha256": data.digest(test)}, classes=CLASSES,
+                            best_epoch=1, val_macro_f1=0.5)
                 (root / f"{name}.json").write_text(json.dumps(info))
                 predictions = [
                     dict(
@@ -43,8 +44,10 @@ class Pipeline(unittest.TestCase):
             ), contextlib.redirect_stdout(io.StringIO()):
                 scores = evaluate.recompute()
                 self.assertEqual(scores["lstm_42"]["mixed"], {"n": 2})
-                self.assertAlmostEqual(scores["distilbert_123"]["all"]["accuracy"], 41 / 42)
+                self.assertAlmostEqual(scores["distilbert_43"]["all"]["accuracy"], 41 / 42)
                 self.assertEqual(len(read_csv(final / "small_groups.csv")), 4)
+                comparison = read_csv(final / "length_comparison.csv")
+                self.assertEqual([int(row["max_length"]) for row in comparison], [128, 64])
                 issues = read_csv(final / "errors.csv")
                 self.assertEqual(len(issues), 1)
                 issues[0]["cause"] = "test"
@@ -64,7 +67,7 @@ class Pipeline(unittest.TestCase):
                 )
             plot_loss(root)
             plot_matrix(
-                [[int(i == j) for j in range(5)] for i in range(5)], "demo", root / "matrix.png"
+                [[int(i == j) for j in range(len(CLASSES))] for i in range(len(CLASSES))], "demo", root / "matrix.png"
             )
             for name in ("matrix", "loss"):
                 self.assertGreater((root / f"{name}.png").stat().st_size, 1000)

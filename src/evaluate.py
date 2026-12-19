@@ -4,9 +4,9 @@ import argparse
 import json
 import statistics
 from .schema import read_csv, write_csv, LANGUAGES
-from .metrics import CLASSES, MAIN, SEEDS, RUNS, scores, by_language
+from .metrics import CLASSES, LENGTH_VARIANT, MAIN, MAX_LENGTHS, SEEDS, RUNS, scores, by_language
 from .data import TEST, DATA, digest, require_public
-from .train import RESULTS, WEIGHTS, BATCH
+from .train import RESULTS, WEIGHTS, BATCH, PARAMS
 
 FINAL = RESULTS / "final"
 
@@ -23,6 +23,8 @@ def preflight(publication):
             or info["data"] != expected
             or info["model"] != kind
             or info["seed"] != seed
+            or info.get("max_len") != MAX_LENGTHS[kind]
+            or info.get("epochs") != PARAMS[kind][0]
         ):
             raise ValueError("Несовместимый запуск " + name)
         files = (
@@ -54,7 +56,7 @@ def evaluate():
         predictions = []
         for start in range(0, len(test), BATCH):
             part = test[start : start + BATCH]
-            output = predict(model, encoder, [r["text"] for r in part], device)
+            output = predict(model, encoder, [r["text"] for r in part], device, MAX_LENGTHS[kind])
             for row, (label, prob) in zip(part, output, strict=True):
                 predictions.append(
                     dict(
@@ -124,6 +126,17 @@ def recompute():
                 examples.append(dict(model=kind, **row, text=original["text"]))
     summary = aggregate(runs)
     write_csv(FINAL / "summary.csv", summary)
+    length_comparison = []
+    for kind in ("distilbert", LENGTH_VARIANT):
+        name = f"{kind}_{SEEDS[0]}"
+        info = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf8"))
+        result = runs[name]["all"]
+        length_comparison.append(dict(
+            max_length=MAX_LENGTHS[kind], seed=SEEDS[0], best_epoch=info["best_epoch"],
+            val_macro_f1=info["val_macro_f1"], test_macro_f1=result["macro_f1"],
+            test_accuracy=result["accuracy"],
+        ))
+    write_csv(FINAL / "length_comparison.csv", length_comparison)
     (FINAL / "scores.json").write_text(json.dumps(runs, indent=2), encoding="utf8")
     if examples:
         write_csv(FINAL / "small_groups.csv", examples)

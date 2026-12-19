@@ -7,11 +7,10 @@ import torch
 from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_sequence
 from .schema import normalize
-from .metrics import CLASSES
+from .metrics import CLASSES, MAX_LENGTHS
 
 CHECKPOINT = "distilbert/distilbert-base-multilingual-cased"
 REVISION = "45c032ab32cc946ad88a166f7cb282f58c753c2e"
-MAX_LEN = 96
 
 
 def vocabulary(texts):
@@ -54,22 +53,25 @@ def build(kind, texts=None, directory=None):
     options = {"local_files_only": True} if directory else {"revision": REVISION}
     tokenizer = AutoTokenizer.from_pretrained(source, **options)
     model = AutoModelForSequenceClassification.from_pretrained(
-        source, num_labels=len(CLASSES), use_safetensors=True, **options
+        source,
+        num_labels=len(CLASSES),
+        id2label=dict(enumerate(CLASSES)),
+        label2id={label: index for index, label in enumerate(CLASSES)},
+        use_safetensors=True,
+        **options,
     )
-    if kind == "frozen":
-        model.base_model.requires_grad_(False)
     return model, tokenizer
 
 
-def logits(model, encoder, texts, device):
+def logits(model, encoder, texts, device, max_length=MAX_LENGTHS["lstm"]):
     if isinstance(model, LSTM):
         sequences = [
-            torch.tensor([encoder.get(t, 1) for t in normalize(text).split()[:MAX_LEN]] or [1])
+            torch.tensor([encoder.get(t, 1) for t in normalize(text).split()[:max_length]] or [1])
             for text in texts
         ]
         ids = pad_sequence(sequences, batch_first=True).to(device)
         return model(ids, torch.tensor([len(s) for s in sequences]))
-    batch = encoder(texts, padding=True, truncation=True, max_length=MAX_LEN, return_tensors="pt")
+    batch = encoder(texts, padding=True, truncation=True, max_length=max_length, return_tensors="pt")
     return model(**batch.to(device)).logits
 
 
@@ -86,9 +88,9 @@ def save(directory, model, encoder):
 
 
 @torch.inference_mode()
-def predict(model, encoder, texts, device):
+def predict(model, encoder, texts, device, max_length=MAX_LENGTHS["distilbert"]):
     model.eval()
-    batch = logits(model, encoder, texts, device)
+    batch = logits(model, encoder, texts, device, max_length)
     confidence, indices = torch.softmax(batch, dim=-1).max(dim=1)
     return [(CLASSES[i], p) for i, p in zip(indices.tolist(), confidence.tolist())]
 
@@ -99,5 +101,5 @@ def demo(text, path="weights/distilbert_42"):
     if info["classes"] != CLASSES:
         raise ValueError("Порядок классов изменился")
     model, encoder = build(info["model"], directory=directory)
-    label, prob = predict(model, encoder, [text], "cpu")[0]
+    label, prob = predict(model, encoder, [text], "cpu", info["max_len"])[0]
     return {"category": label, "softmax": round(prob, 4)}
