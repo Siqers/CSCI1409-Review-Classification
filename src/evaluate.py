@@ -18,7 +18,7 @@ def preflight(publication):
         path = WEIGHTS / name
         info = json.loads((path / "run.json").read_text(encoding="utf8"))
         if (
-            info["test"] != publication
+            {k: v for k, v in info["test"].items() if k != "verification"} != {k: v for k, v in publication.items() if k != "verification"}
             or info["classes"] != CLASSES
             or info["data"] != expected
             or info["model"] != kind

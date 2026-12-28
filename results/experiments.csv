@@ -1,1 +1,19 @@
 time_utc,event,run,command,device,detail
+2026-12-28T09:46:43.019497+00:00,started,lstm_42,python -m src.train lstm --seed 42,,
+2026-12-28T09:46:45.674927+00:00,completed,lstm_42,python -m src.train lstm --seed 42,x86_64 CPU,validation macro-F1=0.495513
+2026-12-28T09:46:45.675214+00:00,started,lstm_43,python -m src.train lstm --seed 43,,
+2026-12-28T09:46:46.058099+00:00,completed,lstm_43,python -m src.train lstm --seed 43,x86_64 CPU,validation macro-F1=0.500000
+2026-12-28T09:46:46.058405+00:00,started,lstm_44,python -m src.train lstm --seed 44,,
+2026-12-28T09:46:46.381346+00:00,completed,lstm_44,python -m src.train lstm --seed 44,x86_64 CPU,validation macro-F1=0.481111
+2026-12-28T09:46:46.381646+00:00,started,distilbert_42,python -m src.train distilbert --seed 42,,
+2026-12-28T09:47:20.110392+00:00,completed,distilbert_42,python -m src.train distilbert --seed 42,x86_64 CPU,validation macro-F1=0.411630
+2026-12-28T09:47:20.178287+00:00,started,distilbert_43,python -m src.train distilbert --seed 43,,Process stopped with exit 137 before checkpoint. Standard AdamW
+2026-12-28T09:47:39.942248+00:00,started,distilbert_43,python -m src.train distilbert --seed 43,,Process stopped with exit 137 before checkpoint. Standard AdamW
+2026-12-28T09:48:01.427894+00:00,started,distilbert_43,python -m src.train distilbert --seed 43,,Process stopped with exit 137 before checkpoint. Standard AdamW
+2026-12-28T09:48:18.877050+00:00,started,distilbert_43,python -m src.cpu_train distilbert --seed 43,,Process stopped with exit 137 before checkpoint. Sliced AdamW attempt
+2026-12-28T09:48:38.928793+00:00,started,distilbert_43,python -m src.train distilbert --seed 43,,
+2026-12-28T09:49:16.031085+00:00,completed,distilbert_43,python -m src.train distilbert --seed 43,x86_64 CPU,validation macro-F1=0.433333
+2026-12-28T09:49:17.265353+00:00,started,distilbert_44,python -m src.train distilbert --seed 44,,
+2026-12-28T09:49:52.636942+00:00,completed,distilbert_44,python -m src.train distilbert --seed 44,x86_64 CPU,validation macro-F1=0.313797
+2026-12-28T09:49:53.731230+00:00,started,distilbert_len64_42,python -m src.train distilbert_len64 --seed 42,,
+2026-12-28T09:50:29.488573+00:00,completed,distilbert_len64_42,python -m src.train distilbert_len64 --seed 42,x86_64 CPU,validation macro-F1=0.411630
