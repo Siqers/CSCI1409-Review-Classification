@@ -1,7 +1,7 @@
 {
-  "kk": "",
-  "ru": "",
-  "mixed": "",
-  "negative": "",
-  "weights_url": ""
+  "ru": "В TD0119 заказанный и полученный цвета различаются. В TD0015 оценка наушников важнее похвалы доставки.",
+  "kk": "В TD0292 оба слова заменены на UNK. В TD0287 потерян глагол с отрицанием.",
+  "mixed": "В TD0138 LSTM ошиблась, а DistilBERT распознал похвалу при seed 42. Отдельный балл не приводится.",
+  "negative": "При seed 42 лимит 64 вместо 128 снизил macro-F1 с 0,183 до 0,177. На train и val токены не обрезались.",
+  "weights_url": "https://github.com/Siqers/CSCI1409-Review-Classification/releases/tag/models-v1"
 }
